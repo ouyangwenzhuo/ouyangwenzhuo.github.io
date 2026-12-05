@@ -8,15 +8,19 @@
 
 <style>
   .toggle {
+    /* Both labels share one grid cell, so the button is always as wide as the
+       longer one and nothing beside it moves when it switches. */
+    display: inline-grid; place-items: center;
     min-height: 44px; padding: 0 12px;
     background: none; border: 1px solid var(--line); color: var(--muted);
     font-size: 13px; cursor: pointer;
   }
   .toggle:hover { color: var(--accent-text); border-color: var(--line-strong); }
   /* The label names the theme you would switch to. */
-  .to-light { display: none; }
-  :global(:root[data-scheme='dark']) .to-dark { display: none; }
-  :global(:root[data-scheme='dark']) .to-light { display: inline; }
+  .to-dark, .to-light { grid-area: 1 / 1; }
+  .to-light { visibility: hidden; }
+  :global(:root[data-scheme='dark']) .to-dark { visibility: hidden; }
+  :global(:root[data-scheme='dark']) .to-light { visibility: visible; }
 </style>
 
 <script>
@@ -33,7 +37,11 @@
   for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
     btn.addEventListener('click', () => {
       const next = root.dataset.scheme === 'dark' ? 'light' : 'dark';
+      // Fade colours for this switch only (see .theme-fade in global.css),
+      // so page loads never animate.
+      root.classList.add('theme-fade');
       root.dataset.scheme = next;
+      setTimeout(() => root.classList.remove('theme-fade'), 400);
       try { localStorage.setItem('theme', next); } catch {}
     });
   }
