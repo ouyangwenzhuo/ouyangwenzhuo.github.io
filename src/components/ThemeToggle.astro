@@ -1,0 +1,44 @@
+---
+// Light / dark switch. Base.astro sets the starting theme (saved choice, else
+// the system setting). A click flips it and remembers the choice.
+---
+<button type="button" class="toggle mono" data-theme-toggle aria-label="Switch colour theme">
+  <span class="to-dark">Dark</span><span class="to-light">Light</span>
+</button>
+
+<style>
+  .toggle {
+    min-height: 44px; padding: 0 12px;
+    background: none; border: 1px solid var(--line); color: var(--muted);
+    font-size: 13px; cursor: pointer;
+  }
+  .toggle:hover { color: var(--accent-text); border-color: var(--line-strong); }
+  /* The label names the theme you would switch to. */
+  .to-light { display: none; }
+  :global(:root[data-scheme='dark']) .to-dark { display: none; }
+  :global(:root[data-scheme='dark']) .to-light { display: inline; }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const saved = () => {
+    try {
+      const t = localStorage.getItem('theme');
+      return t === 'light' || t === 'dark' ? t : null;
+    } catch { return null; }
+  };
+  const apply = () => { root.dataset.scheme = saved() ?? (media.matches ? 'dark' : 'light'); };
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    btn.addEventListener('click', () => {
+      const next = root.dataset.scheme === 'dark' ? 'light' : 'dark';
+      root.dataset.scheme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    });
+  }
+  // Follow system changes until the visitor has picked a theme themselves.
+  media.addEventListener('change', () => { if (!saved()) apply(); });
+  // A page restored from the back/forward cache may show a stale theme.
+  addEventListener('pageshow', (e) => { if (e.persisted) apply(); });
+</script>

@@ -1,0 +1,36 @@
+---
+// Shows a project's cover image, or a labelled placeholder until you add one.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src?: ImageMetadata;
+  alt: string;
+  label: string;
+  ratio?: string;
+  widths?: number[];
+  sizes?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { src, alt, label, ratio = '16 / 10', widths = [480, 800, 1200], sizes = '(min-width: 900px) 50vw, 100vw', eager = false, class: cls = '' } = Astro.props;
+---
+{src ? (
+  <Image
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    class={`cover ${cls}`}
+    style={`aspect-ratio: ${ratio}`}
+  />
+) : (
+  <div class={`media-ph ${cls}`} style={`aspect-ratio: ${ratio}`} role="img" aria-label={`${label} (image coming soon)`}>
+    {label}
+  </div>
+)}
+
+<style>
+  .cover { width: 100%; object-fit: cover; background: var(--panel); }
+</style>

@@ -1,0 +1,58 @@
+---
+import ProjectMosaic from './ProjectMosaic.astro';
+import { site } from '../site';
+import type { Project } from '../lib/projects';
+
+interface Props { projects: Project[]; }
+const { projects } = Astro.props;
+---
+<aside class="side">
+  <div class="info">
+    <div class="id">
+      <h1>{site.name}</h1>
+      <div class="bar" aria-hidden="true"></div>
+      <p class="pos">{site.positioning[0]}<br />{site.positioning[1]}</p>
+    </div>
+
+    <a class="btn" href={site.cv}>Download CV (PDF)</a>
+
+    <ul class="links mono">
+      {site.links.map((l) => (
+        <li><a href={l.href} rel="me noopener" target="_blank"><span>{l.label}</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      ))}
+      <li><a href={`mailto:${site.email}`}><span>{site.email}</span><span class="arrow" aria-hidden="true">✉</span></a></li>
+    </ul>
+  </div>
+
+  <div class="thumbs"><ProjectMosaic projects={projects} /></div>
+</aside>
+
+<style>
+  /* Wide screens and phones: one column — name, thumbnails, CV, links.
+     .info is flattened (display: contents) so `order` can slot the
+     thumbnails in after the name. */
+  .side { flex: 1 1 280px; max-width: 340px; padding: 8px 0; display: flex; flex-direction: column; gap: 24px; }
+  .info { display: contents; }
+  .id { order: 1; display: flex; flex-direction: column; gap: 16px; }
+  .thumbs { order: 2; }
+  .btn { order: 3; align-self: flex-start; }
+  .links { order: 4; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); font-size: 14px; }
+
+  h1 { margin: 0; font-size: 44px; line-height: 1.02; font-weight: 700; }
+  .bar { width: 48px; height: 3px; background: var(--accent); }
+  .pos { margin: 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
+  .links a { display: flex; justify-content: space-between; align-items: center; min-height: 46px; border-bottom: 1px solid var(--line); }
+  .arrow { color: var(--faint); }
+
+  /* In between, the column would sit alone at the left of an empty row:
+     put name, CV and links on the left and the thumbnails on the right. */
+  @media (min-width: 601px) and (max-width: 999px) {
+    .side { max-width: none; flex: none; flex-direction: row; align-items: flex-start; gap: 40px; padding-bottom: 32px; }
+    .info { display: flex; flex-direction: column; gap: 24px; flex: 1 1 0; min-width: 0; }
+    .thumbs { flex: 1 1 0; min-width: 0; }
+  }
+  @media (max-width: 600px) {
+    .side { max-width: none; }
+    h1 { font-size: 40px; }
+  }
+</style>

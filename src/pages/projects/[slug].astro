@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Prose from '../../components/Prose.astro';
+import ProjectPager from '../../components/ProjectPager.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { render } from 'astro:content';
+import { categories } from '../../site';
+import { getProjects, neighbours, whenLabel, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, ...neighbours(projects, i) },
+  }));
+}
+
+interface Props { project: Project; prev: Project; next: Project; }
+const { project, prev, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+<Base title={data.title} description={data.summary}>
+  <SiteHeader />
+
+  <main>
+    <div class="wrap head">
+      <p class="label crumbs"><span class="cat">{categories[data.category]}</span> · {whenLabel(project)}</p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+      <div class="meta">
+        <ul class="tags mono">{data.tags.map((t) => <li>{t}</li>)}</ul>
+        {data.repo && <a class="mono repo" href={data.repo} target="_blank" rel="noopener">Code on GitHub ↗</a>}
+      </div>
+    </div>
+
+    <div class="wrap hero">
+      <Cover
+        src={data.cover}
+        alt={data.coverAlt}
+        label={`${data.title} · hero photo or video`}
+        ratio="16 / 9"
+        widths={[800, 1280, 1920]}
+        sizes="(min-width: 1360px) 1264px, 100vw"
+        eager
+      />
+    </div>
+
+    <div class="wrap body">
+      <Prose><Content /></Prose>
+    </div>
+
+    <div class="wrap"><ProjectPager prev={prev} next={next} /></div>
+  </main>
+
+  <div class="wrap"><SiteFooter withLinks /></div>
+</Base>
+
+<style>
+  .head { max-width: 1000px; padding-top: clamp(32px, 6vw, 72px); padding-bottom: 40px; }
+  .crumbs { margin: 0 0 16px; }
+  .cat { color: var(--accent-text); }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; font-weight: 700; }
+  .lede { margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+  .tags li { border: 1px solid var(--line-strong); padding: 3px 8px; color: var(--ink-2); }
+  .repo { font-size: 14px; color: var(--accent-text); }
+
+  .hero { padding-bottom: 24px; }
+  .body { padding-top: 24px; padding-bottom: 48px; }
+</style>

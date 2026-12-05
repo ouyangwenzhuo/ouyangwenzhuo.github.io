@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props { title?: string; description?: string; }
+const { title, description = `${site.name} — ${site.positioning.join(' · ')}` } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.positioning[0]}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <script is:inline>
+      // Pick the colour theme before first paint: the visitor's saved choice
+      // (see ThemeToggle.astro), else their system setting. Uses data-scheme,
+      // not data-theme, which some embedding hosts set themselves.
+      (() => {
+        let t = null;
+        try { t = localStorage.getItem('theme'); } catch {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.scheme = t;
+      })();
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

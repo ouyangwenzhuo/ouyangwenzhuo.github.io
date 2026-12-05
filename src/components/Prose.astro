@@ -1,0 +1,37 @@
+---
+// Typography for the Markdown body of a project page.
+// Text stays in a readable column; images, videos and .media-grid go full width.
+---
+<article class="prose"><slot /></article>
+
+<style>
+  .prose { max-width: 1000px; }
+  .prose :global(h2) {
+    margin: 64px 0 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    font-size: 30px; line-height: 1.15; font-weight: 700;
+  }
+  .prose :global(h2:first-child) { margin-top: 24px; }
+  .prose :global(h3) { margin: 32px 0 8px; font-size: 21px; }
+  .prose :global(:is(p, ul, ol)) { max-width: 68ch; color: var(--ink-2); }
+  .prose :global(li) { margin: 6px 0; }
+  .prose :global(strong) { color: var(--ink); }
+  .prose :global(a) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(code) { font: 0.9em var(--mono); background: var(--panel); padding: 1px 5px; }
+  .prose :global(pre) { background: var(--panel) !important; border: 1px solid var(--line-soft); padding: 16px; overflow-x: auto; font-size: 14px; }
+  .prose :global(pre code) { background: none; padding: 0; }
+  .prose :global(:is(img, video)) { width: 100%; margin: 32px 0 8px; background: var(--panel); }
+  .prose :global(figure) { margin: 32px 0; }
+  .prose :global(figure :is(img, video)) { margin: 0; }
+  .prose :global(:is(figcaption, .caption)) { font: 13px/1.5 var(--mono); color: var(--muted); margin-top: 10px; }
+  .prose :global(.media-grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; margin: 32px 0; }
+  .prose :global(.media-grid > *) { margin: 0; }
+  .prose :global(.placeholder) {
+    aspect-ratio: 16 / 9; background: var(--panel); border: 1px solid var(--line-soft);
+    display: flex; align-items: flex-end; padding: 12px; margin: 32px 0 8px;
+    font: 12px var(--mono); color: var(--muted);
+  }
+  .prose :global(.media-grid .placeholder) { margin: 0; aspect-ratio: 4 / 3; }
+  .prose :global(table) { border-collapse: collapse; width: 100%; font-size: 15px; margin: 24px 0; }
+  .prose :global(:is(th, td)) { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  .prose :global(th) { font: 500 13px var(--mono); color: var(--muted); }
+</style>

@@ -1,0 +1,20 @@
+---
+import { site } from '../site';
+
+interface Props { withLinks?: boolean; }
+const { withLinks = false } = Astro.props;
+---
+<footer class="foot label">
+  <span>{site.name} · {site.location}</span>
+  {withLinks && (
+    <span class="links">
+      {site.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </span>
+  )}
+</footer>
+
+<style>
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 48px 0; color: var(--faint); }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; }
+</style>
