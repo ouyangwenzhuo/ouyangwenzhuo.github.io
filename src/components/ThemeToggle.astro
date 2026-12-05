@@ -1,52 +1,64 @@
 ---
 // Light / dark switch. Base.astro sets the starting theme (saved choice, else
 // the system setting). A click flips it and remembers the choice.
+// The icon shows the theme you will switch TO (moon on light, sun on dark);
+// the accessible name says it in words.
 ---
-<button type="button" class="toggle mono" data-theme-toggle aria-label="Switch colour theme">
-  <span class="to-dark">Dark</span><span class="to-light">Light</span>
+<button type="button" class="toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+  <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+  </svg>
+  <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+    </g>
+  </svg>
 </button>
 
 <style>
   .toggle {
-    /* Both labels share one grid cell, so the button is always as wide as the
-       longer one and nothing beside it moves when it switches. */
     display: inline-grid; place-items: center;
-    min-height: 44px; padding: 0 12px;
+    width: 44px; height: 44px; padding: 0;
     background: none; border: 1px solid var(--line); color: var(--muted);
-    font-size: 13px; cursor: pointer;
+    cursor: pointer;
   }
   .toggle:hover { color: var(--accent-text); border-color: var(--line-strong); }
-  /* The label names the theme you would switch to. */
-  .to-dark, .to-light { grid-area: 1 / 1; }
-  .to-light { visibility: hidden; }
-  :global(:root[data-scheme='dark']) .to-dark { visibility: hidden; }
-  :global(:root[data-scheme='dark']) .to-light { visibility: visible; }
+  .toggle svg { grid-area: 1 / 1; }
+  .sun { visibility: hidden; }
+  :global(:root[data-scheme='dark']) .moon { visibility: hidden; }
+  :global(:root[data-scheme='dark']) .sun { visibility: visible; }
 </style>
 
 <script>
   const root = document.documentElement;
   const media = matchMedia('(prefers-color-scheme: dark)');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
   const saved = () => {
     try {
       const t = localStorage.getItem('theme');
       return t === 'light' || t === 'dark' ? t : null;
     } catch { return null; }
   };
-  const apply = () => { root.dataset.scheme = saved() ?? (media.matches ? 'dark' : 'light'); };
+  const label = () => {
+    const text = root.dataset.scheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    for (const b of buttons) { b.setAttribute('aria-label', text); b.title = text; }
+  };
+  const set = (scheme: string) => { root.dataset.scheme = scheme; label(); };
+  const apply = () => set(saved() ?? (media.matches ? 'dark' : 'light'));
 
-  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+  for (const btn of buttons) {
     btn.addEventListener('click', () => {
       const next = root.dataset.scheme === 'dark' ? 'light' : 'dark';
-      // Fade colours for this switch only (see .theme-fade in global.css),
-      // so page loads never animate.
-      root.classList.add('theme-fade');
-      root.dataset.scheme = next;
-      setTimeout(() => root.classList.remove('theme-fade'), 400);
       try { localStorage.setItem('theme', next); } catch {}
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (document.startViewTransition && !reduce) document.startViewTransition(() => set(next));
+      else set(next);
     });
   }
   // Follow system changes until the visitor has picked a theme themselves.
   media.addEventListener('change', () => { if (!saved()) apply(); });
   // A page restored from the back/forward cache may show a stale theme.
   addEventListener('pageshow', (e) => { if (e.persisted) apply(); });
+  label();
 </script>

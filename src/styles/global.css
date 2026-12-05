@@ -45,13 +45,10 @@
   --accent-text: #ffb000;
 }
 
-/* Short colour fade while the light/dark toggle switches themes. */
-.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  .theme-fade, .theme-fade * { transition: none !important; }
-}
+/* Theme switch: ThemeToggle runs a same-page view transition, which
+   cross-fades a snapshot of the whole page in one go (no per-element
+   colour transitions, so nothing flickers). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
 
 /* Native cross-page fade; no JavaScript involved. */
 @view-transition { navigation: auto; }
