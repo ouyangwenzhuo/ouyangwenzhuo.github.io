@@ -1,18 +1,23 @@
 <!-- Edit this file to change the About page. Plain Markdown. -->
 
-[2–4 sentences about you: what you work on, what you are looking for (e.g. an 8-month embedded / controls co-op from May 2027), and what you enjoy building.]
+I’m a Master of Engineering student in Electrical and Computer Engineering at UBC, working on embedded systems and control. I’m looking for a **4- or 8-month co-op beginning May 2027**.
 
 ## Education
 
-- **MEng, Electrical and Computer Engineering** — University of British Columbia, [years]
-- **[Previous degree]** — [University], [years]
+- **MEng, Electrical and Computer Engineering** — University of British Columbia, Sep 2026 – May 2028 (expected). Courses: Control Systems; Real-Time Computing; Self-Tuning Control (Winter 2027).
+- **BEng & BSc, Internet of Things Engineering** (dual degree) — Beijing University of Posts and Telecommunications & Queen Mary University of London, 2021 – 2025. 89.25% average, First Class Honours, Merit Student Scholarship.
+
+## Experience
+
+**Tools Development Engineer Intern** — SiEngine Technology (automotive SoC designer backed by Geely), Wuhan, Jul – Aug 2023
+
+- Automated Python test scripts (unittest, ADB, UI Automator) verifying Android system features on SoC evaluation boards.
+- Diagnosed 27 test-script incompatibilities in an Android 11 → 13 update and fixed the 5 that broke the test runs.
+- Fixed persistent failures in the daily upload of test results to MySQL, and built a PHP tool to export Excel reports by date and SDK version.
 
 ## Skills
 
-- **Embedded:** [e.g. STM32, C, FreeRTOS, …]
-- **Control:** [e.g. PID, FOC, …]
-- **Tools:** [e.g. MATLAB/Simulink, Git, oscilloscope, …]
-
-## Contact
-
-The quickest way to reach me is email. My CV is linked at the top of every page.
+- **Languages:** C, C++, Python
+- **Embedded & robotics:** 8051, STM32, UART, I2C, interrupts, FreeRTOS, ROS
+- **Control:** PID, Model Predictive Control (MPC)
+- **Tools:** Linux (Ubuntu), Git, Keil & STM32CubeMX, MySQL

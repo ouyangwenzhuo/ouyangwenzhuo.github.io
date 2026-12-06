@@ -19,9 +19,11 @@ const projects = await getProjects();
         <h1>{site.name}</h1>
         <p class="pos">{site.positioning[0]}<br />{site.positioning[1]}</p>
         <div class="actions">
-          <a class="btn" href={site.cv}>Download CV (PDF)</a>
-          {site.links.map((l) => <a class="link" href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}
-          <a class="link" href={`mailto:${site.email}`}>Email</a>
+          <a class="btn" href={site.cv} download={site.cvFileName}>Download CV (PDF)</a>
+          <div class="links">
+            {site.links.map((l) => <a href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}
+            <a href={`mailto:${site.email}`}>Email</a>
+          </div>
         </div>
       </div>
       <HeroShowcase projects={showcase(projects)} />
@@ -53,8 +55,10 @@ const projects = await getProjects();
   .hello { margin: 0 0 -12px; font-size: 20px; font-weight: 500; color: var(--muted); }
   h1 { margin: 0; font-size: clamp(48px, 6vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.025em; }
   .pos { margin: 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 8px; font-size: 15px; }
-  .link { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+  /* CV button, then the links as one row that never splits across lines. */
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 8px; font-size: 15px; }
+  .links { display: flex; gap: 24px; white-space: nowrap; }
+  .links a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
 
   .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 40px; border-bottom: 1px solid var(--ink); }
   .section-head h2 { margin: 0; font-size: 28px; font-weight: 600; }

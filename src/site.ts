@@ -4,6 +4,10 @@ export const site = {
   positioning: ['Embedded systems & control', 'UBC ECE MEng'],
   location: 'Vancouver, BC',
   cv: '/cv.pdf',
+  /** File name visitors get when they download the CV. */
+  cvFileName: 'Wenzhuo_Ouyang_Resume.pdf',
+  /** Short credential shown in every browser-tab title. */
+  credential: 'UBC ECE MEng',
   email: 'wzouyang@student.ubc.ca',
   links: [
     { label: 'GitHub', href: 'https://github.com/ouyangwenzhuo' },

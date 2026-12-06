@@ -6,7 +6,7 @@ Astro, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push 
 
 Each project is one Markdown file in `src/content/projects/`.
 
-1. Copy `stm32-car.md` and rename it (the file name becomes the URL: `/projects/<file-name>/`).
+1. Copy `self-balancing-robot.md` and rename it (the file name becomes the URL: `/projects/<file-name>/`).
 2. Fill in the front matter at the top: `title`, `summary` (one sentence), `areas` (one or more of the areas in `src/site.ts`, e.g. `[Embedded, Control]`), `year`, `tags` (tools and techniques), `order` (lower = earlier). `featured: true` puts a project in the large tile at the top of the home page; the home page shows the first three (featured first, then by `order`).
 3. Put images next to it in a folder, e.g. `src/content/projects/my-project/cover.jpg`, and set `cover: ./my-project/cover.jpg` and `coverAlt`.
 4. Write the page under four headings: Problem, Approach, Challenges, Results & what I learned.
@@ -21,7 +21,7 @@ Each project is one Markdown file in `src/content/projects/`.
 
 Prefer MP4 over GIF: it is usually about a tenth of the size. Keep each video under ~10 MB (720p, H.264, a few seconds to 20 s); GitHub refuses files over 100 MB.
 
-`stm32-car.md` has a comment with copy-paste examples, including captions and side-by-side pictures.
+`self-balancing-robot.md` has a comment with copy-paste examples, including captions and side-by-side pictures.
 
 Set `draft: true` to hide a project from the live site.
 

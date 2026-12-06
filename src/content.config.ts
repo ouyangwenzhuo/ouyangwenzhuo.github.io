@@ -19,7 +19,7 @@ const projects = defineCollection({
       status: z.enum(['done', 'in-progress']).default('done'),
       /** Featured projects come first in the large tiles at the top of the home page. */
       featured: z.boolean().default(false),
-      /** Image next to the Markdown file, e.g. ./stm32-car/cover.jpg */
+      /** Image next to the Markdown file, e.g. ./self-balancing-robot/cover.jpg */
       cover: image().optional(),
       coverAlt: z.string().default(''),
       /** Short label for the home-page thumbnail; defaults to the title. */

@@ -14,7 +14,7 @@ import { Content } from '../content/pages/about.md';
     <p class="pos">{site.positioning.join(' · ')} · {site.location}</p>
     <Prose><Content /></Prose>
     <ul class="contact mono">
-      <li><a class="btn" href={site.cv}>Download CV (PDF)</a></li>
+      <li><a class="btn" href={site.cv} download={site.cvFileName}>Download CV (PDF)</a></li>
       <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       {site.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
     </ul>
