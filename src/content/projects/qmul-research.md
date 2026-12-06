@@ -1,7 +1,7 @@
 ---
 title: Person Identification from Accelerometer Data
 summary: Machine learning models that identify people from accelerometer data, reaching 89.87% closed-set accuracy.
-areas: [Research]
+areas: [ML]
 year: "2024–2025"
 tags: [Python, Random Forest, XGBoost, LSTM, SMOTE]
 order: 5

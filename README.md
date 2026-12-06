@@ -7,7 +7,7 @@ Astro, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push 
 Each project is one Markdown file in `src/content/projects/`.
 
 1. Copy `self-balancing-robot.md` and rename it (the file name becomes the URL: `/projects/<file-name>/`).
-2. Fill in the front matter at the top: `title`, `summary` (one sentence), `areas` (one or more of the areas in `src/site.ts`, e.g. `[Embedded, Control]`), `year` (shown only on the project page), `tags` (tools and techniques), `order` (lower = earlier). `featured: true` puts a project in the large tile at the top of the home page; the picture block shows the first five (featured first, then by `order`). The home page and the Projects page share one card grid with area filters.
+2. Fill in the front matter at the top: `title`, `summary` (one sentence), `areas` (one or more of the areas in `src/site.ts`, e.g. `[Embedded, Control]`; currently Embedded, Control, Robotics, ML), `year` (shown only on the project page), `tags` (tools and techniques), `order` (lower = earlier). `featured: true` puts a project in the large tile at the top of the home page; the picture block shows the first five (featured first, then by `order`). The home page and the Projects page share one card grid with area filters.
 3. Put images next to it in a folder, e.g. `src/content/projects/my-project/cover.jpg`, and set `cover: ./my-project/cover.jpg` and `coverAlt`.
 4. Write the page under four headings: Problem, Approach, Challenges, Results & what I learned.
 

@@ -1,11 +1,11 @@
 ---
 // The project grid shared by the home page and the Projects page: one card
-// per project (picture, areas, title, one sentence, tools), plus area filters.
+// per project (picture, title, one sentence, tools), plus area filters.
 // Filtering is CSS only (radio buttons + :has), so it works without JavaScript.
 import Cover from './Cover.astro';
 import StatusBadge from './StatusBadge.astro';
 import { areas } from '../site';
-import { projectUrl, areaLabel, type Project } from '../lib/projects';
+import { projectUrl, type Project } from '../lib/projects';
 
 interface Props { projects: Project[]; }
 const { projects } = Astro.props;
@@ -36,7 +36,6 @@ const filterCss = used
             <Cover src={p.data.cover} alt={p.data.coverAlt} label={p.data.title} position={p.data.coverPosition} ratio="1.618 / 1" widths={[400, 800]} sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw" />
           </span>
           <span class="body">
-            <span class="areas">{areaLabel(p)}</span>
             <span class="n">{p.data.title} <StatusBadge project={p} /></span>
             <span class="s">{p.data.summary}</span>
             {p.data.tags.length > 0 && <span class="tags">{p.data.tags.join(' · ')}</span>}
@@ -76,7 +75,6 @@ const filterCss = used
   .n { font-size: 24px; line-height: 1.25; font-weight: 600; transition: color 0.2s; }
   .row a:hover .n, .row a:focus-visible .n { color: var(--accent-text); }
   .body { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-  .areas { font-size: 14px; color: var(--accent-text); }
   .s { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
   .tags { font-size: 14px; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .pic :global(img) { transition: none; } }

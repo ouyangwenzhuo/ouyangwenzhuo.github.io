@@ -6,17 +6,29 @@ import { site } from '../site';
 interface Props { label?: string; }
 const { label = 'Email' } = Astro.props;
 ---
-<a class="email-link" href={`mailto:${site.email}`} data-email={site.email} data-label={label} aria-live="polite">{label}</a>
+<a class="email-link" href={`mailto:${site.email}`} data-email={site.email}><span class="rest">{label}</span><span class="done" aria-hidden="true">Copied ✓</span></a>
+<span class="sr-only" aria-live="polite" data-email-status></span>
 
 <script>
+  // Both labels sit in the same grid cell, so the link keeps one width
+  // and nothing around it moves when "Copied ✓" shows.
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a.email-link')) {
     let timer: number | undefined;
+    const status = a.nextElementSibling as HTMLElement | null;
     a.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(a.dataset.email!); } catch { return; }
-      a.textContent = "Copied ✓";
-      a.title = a.dataset.email!;
+      a.classList.add('copied');
+      if (status) status.textContent = 'Email address copied';
       clearTimeout(timer);
-      timer = window.setTimeout(() => { a.textContent = a.dataset.label!; }, 2500);
+      timer = window.setTimeout(() => { a.classList.remove('copied'); if (status) status.textContent = ''; }, 2500);
     });
   }
 </script>
+
+<style>
+  a.email-link.email-link { display: inline-grid; justify-items: start; align-content: center; text-decoration: none; }
+  .email-link > span { grid-area: 1 / 1; text-decoration: underline; text-underline-offset: 4px; }
+  .done { visibility: hidden; }
+  .copied .rest { visibility: hidden; }
+  .copied .done { visibility: visible; }
+</style>

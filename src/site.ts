@@ -17,5 +17,5 @@ export const site = {
 
 // Areas a project can belong to (a project can have several). Shown as
 // labels on cards, project pages and the Projects list, in this order.
-export const areas = ['Embedded', 'Control', 'Robotics', 'Research'] as const;
+export const areas = ['Embedded', 'Control', 'Robotics', 'ML'] as const;
 export type Area = (typeof areas)[number];
