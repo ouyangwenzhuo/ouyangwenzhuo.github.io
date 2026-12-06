@@ -6,8 +6,7 @@ import ProjectPager from '../../components/ProjectPager.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import { render } from 'astro:content';
-import { categories } from '../../site';
-import { getProjects, neighbours, whenLabel, type Project } from '../../lib/projects';
+import { getProjects, neighbours, whenLabel, areaLabel, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -23,11 +22,11 @@ const { data } = project;
 const { Content } = await render(project);
 ---
 <Base title={data.title} description={data.summary}>
-  <SiteHeader />
+  <SiteHeader current="projects" />
 
   <main>
     <div class="wrap head">
-      <p class="label crumbs"><span class="cat">{categories[data.category]}</span> · {whenLabel(project)}</p>
+      <p class="label crumbs"><span class="cat">{areaLabel(project)}</span> · {whenLabel(project)}</p>
       <h1>{data.title}</h1>
       <p class="lede">{data.summary}</p>
       <div class="meta">

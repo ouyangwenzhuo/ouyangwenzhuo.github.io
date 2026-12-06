@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { categoryKeys } from './site';
+import { areas } from './site';
 
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
@@ -10,14 +10,14 @@ const projects = defineCollection({
       title: z.string(),
       /** One sentence shown on the home page. */
       summary: z.string(),
-      category: z.enum(categoryKeys),
-      /** Free text for the All projects list, e.g. "Embedded · Control". */
-      type: z.string(),
+      /** One or more of the areas listed in site.ts, e.g. [Embedded, Control]. */
+      areas: z.array(z.enum(areas)).min(1),
       year: z.string(),
       tags: z.array(z.string()).default([]),
       /** Lower numbers come first. */
       order: z.number(),
       status: z.enum(['done', 'in-progress']).default('done'),
+      /** Featured projects come first in the large tiles at the top of the home page. */
       featured: z.boolean().default(false),
       /** Image next to the Markdown file, e.g. ./stm32-car/cover.jpg */
       cover: image().optional(),

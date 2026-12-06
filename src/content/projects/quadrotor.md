@@ -1,8 +1,7 @@
 ---
 title: Quadrotor
 summary: "[One sentence: what you built for the quadrotor.]"
-category: embedded
-type: Embedded · Flight control
+areas: [Embedded, Control]
 year: "20XX"
 tags: [Flight control, IMU, Embedded C]
 order: 2

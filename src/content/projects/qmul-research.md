@@ -1,8 +1,7 @@
 ---
 title: QMUL Research
 summary: "[One sentence: research question and result.]"
-category: research
-type: Research
+areas: [Research]
 year: "20XX"
 tags: [Research, Control]
 order: 5

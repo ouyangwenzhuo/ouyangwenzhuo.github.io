@@ -1,8 +1,7 @@
 ---
 title: UR7e
 summary: "[One sentence: the task on the UR7e arm.]"
-category: robotics
-type: Robotics
+areas: [Robotics, Control]
 year: "20XX"
 tags: [Robot arm, Motion control]
 order: 4

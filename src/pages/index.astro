@@ -1,51 +1,67 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import ProfileSidebar from '../components/ProfileSidebar.astro';
-import ProjectRow from '../components/ProjectRow.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { getProjects, groupByCategory } from '../lib/projects';
+import { site } from '../site';
+import { getProjects, showcase } from '../lib/projects';
 
 const projects = await getProjects();
-const groups = groupByCategory(projects);
 ---
 <Base>
-  <SiteHeader />
-  <div class="wrap layout">
-    <ProfileSidebar projects={projects} />
+  <SiteHeader current="home" />
 
-    <main class="main">
-      {groups.map((g, gi) => (
-        <section class="group" aria-labelledby={`g-${g.key}`}>
-          <h2 class="group-head label" id={`g-${g.key}`}>
-            <span class="ch">CH{String(gi + 1).padStart(2, '0')}</span>{g.name}
-          </h2>
-          <div class="rows">
-            {g.items.map((p, i) => <ProjectRow project={p} eager={gi === 0 && i === 0} />)}
-          </div>
-        </section>
-      ))}
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <p class="hello">Hi, I’m</p>
+        <h1>{site.name}</h1>
+        <p class="pos">{site.positioning[0]}<br />{site.positioning[1]}</p>
+        <div class="actions">
+          <a class="btn" href={site.cv}>Download CV (PDF)</a>
+          {site.links.map((l) => <a class="link" href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}
+          <a class="link" href={`mailto:${site.email}`}>Email</a>
+        </div>
+      </div>
+      <HeroShowcase projects={showcase(projects)} />
+    </section>
 
-      <SiteFooter />
-    </main>
-  </div>
+    <section aria-labelledby="projects-h">
+      <div class="section-head">
+        <h2 id="projects-h">Projects</h2>
+        <a href="/projects/">All projects →</a>
+      </div>
+      <div class="grid">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+
+    <SiteFooter />
+  </main>
 </Base>
 
 <style>
-  .layout { display: flex; gap: clamp(40px, 5vw, 64px); }
-  .main { flex: 999 1 560px; min-width: 0; padding: 8px 0 16px; }
-  .group { padding-bottom: 56px; }
-  .group-head {
-    display: flex; gap: 12px; align-items: baseline;
-    margin: 0 0 32px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
-    font-weight: 400; letter-spacing: 0;
+  /* Intro and pictures side by side from 900px, golden-ratio-ish weight
+     on the pictures; stacked (intro first) below. */
+  .hero {
+    display: grid; gap: 40px 64px; align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
+    padding: clamp(32px, 6vw, 72px) 0 clamp(56px, 8vw, 96px);
   }
-  .ch { color: var(--accent-text); }
-  .rows { display: flex; flex-direction: column; gap: 48px; }
+  .intro { display: flex; flex-direction: column; gap: 20px; max-width: 460px; }
+  .hello { margin: 0 0 -12px; font-size: 20px; font-weight: 500; color: var(--muted); }
+  h1 { margin: 0; font-size: clamp(48px, 6vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.025em; }
+  .pos { margin: 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 8px; font-size: 15px; }
+  .link { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
 
-  /* Stacked: plain block flow. (A column flexbox here let some browsers size
-     the side column at the wrong width and cut its height short.) */
-  @media (max-width: 999px) {
-    .layout { display: block; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 40px; border-bottom: 1px solid var(--ink); }
+  .section-head h2 { margin: 0; font-size: 28px; font-weight: 600; }
+  .section-head a { font-size: 15px; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 56px 40px; }
+
+  @media (max-width: 899px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

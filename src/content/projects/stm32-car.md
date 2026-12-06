@@ -1,8 +1,7 @@
 ---
 title: STM32 Smart Car
 summary: "[One sentence: what the car does and how it is controlled.]"
-category: embedded
-type: Embedded · Control
+areas: [Embedded, Control]
 year: "20XX"
 tags: [STM32, C, PID, Sensors]
 order: 1

@@ -1,26 +1,33 @@
 ---
-// The same top bar on every page: name on the left; links and the
+// The same top bar on every page: page links on the left, CV and the
 // light/dark toggle on the right.
 import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../site';
 
-interface Props { current?: 'projects' | 'about'; }
+interface Props { current?: 'home' | 'projects' | 'about'; }
 const { current } = Astro.props;
+const pages = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'projects', label: 'Projects', href: '/projects/' },
+  { key: 'about', label: 'About', href: '/about/' },
+] as const;
 ---
 <header class="wrap top">
-  <a href="/" class="name">{site.name}</a>
-  <nav class="mono links" aria-label="Site">
-    <a href="/projects/" aria-current={current === 'projects' ? 'page' : undefined}>Projects</a>
-    <a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>About</a>
+  <nav class="pages" aria-label="Site">
+    {pages.map((p) => (
+      <a href={p.href} aria-current={current === p.key ? 'page' : undefined}>{p.label}</a>
+    ))}
+  </nav>
+  <div class="tools">
     <a href={site.cv}>CV (PDF)</a>
     <ThemeToggle />
-  </nav>
+  </div>
 </header>
 
 <style>
-  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 20px; padding-bottom: 20px; }
-  .name { font-family: var(--head); font-weight: 700; font-size: 18px; }
-  .links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; font-size: 14px; }
-  .links a { min-height: 44px; display: inline-flex; align-items: center; }
-  .links a[aria-current='page'] { color: var(--accent-text); }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; padding-top: 16px; padding-bottom: 16px; }
+  .pages, .tools { display: flex; align-items: center; gap: 4px 28px; flex-wrap: wrap; font-size: 15px; }
+  a { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink-2); }
+  a:hover { color: var(--accent-text); }
+  a[aria-current='page'] { color: var(--ink); font-weight: 600; }
 </style>

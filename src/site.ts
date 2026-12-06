@@ -11,13 +11,7 @@ export const site = {
   ],
 };
 
-// Project categories, in the order they appear on the home page.
-// A project's `category` field must be one of these keys.
-export const categories = {
-  embedded: 'Embedded & control',
-  robotics: 'Robotics',
-  research: 'Research',
-} as const;
-
-export type Category = keyof typeof categories;
-export const categoryKeys = Object.keys(categories) as [Category, ...Category[]];
+// Areas a project can belong to (a project can have several). Shown as
+// labels on cards, project pages and the Projects list, in this order.
+export const areas = ['Embedded', 'Control', 'Robotics', 'Research'] as const;
+export type Area = (typeof areas)[number];

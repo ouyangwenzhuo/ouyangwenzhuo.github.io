@@ -1,8 +1,7 @@
 ---
 title: FOC Motor Driver
 summary: "[One sentence: the FOC driver and its goal.]"
-category: embedded
-type: Motor control
+areas: [Embedded, Control]
 year: "20XX"
 tags: [FOC, BLDC, Current loop]
 order: 3

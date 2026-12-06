@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { categories, categoryKeys, type Category } from '../site';
+import { areas } from '../site';
 
 export type Project = CollectionEntry<'projects'>;
 
@@ -16,17 +16,13 @@ export const isInProgress = (p: Project) => p.data.status === 'in-progress';
 /** "Now" for work in progress, otherwise the year. */
 export const whenLabel = (p: Project) => (isInProgress(p) ? 'Now' : p.data.year);
 
-export interface ProjectGroup {
-  key: Category;
-  name: string;
-  items: Project[];
-}
+/** The project's areas in the order listed in site.ts, e.g. "Embedded · Control". */
+export const areaLabel = (p: Project) => areas.filter((a) => p.data.areas.includes(a)).join(' · ');
 
-/** Projects grouped by category, in the category order from site.ts; empty groups dropped. */
-export function groupByCategory(projects: Project[]): ProjectGroup[] {
-  return categoryKeys
-    .map((key) => ({ key, name: categories[key], items: projects.filter((p) => p.data.category === key) }))
-    .filter((g) => g.items.length > 0);
+/** The projects shown in the large tiles at the top of the home page:
+ *  featured ones first, then by `order`. */
+export function showcase(projects: Project[], count = 3): Project[] {
+  return [...projects.filter((p) => p.data.featured), ...projects.filter((p) => !p.data.featured)].slice(0, count);
 }
 
 /** Previous and next project, wrapping around at both ends. */

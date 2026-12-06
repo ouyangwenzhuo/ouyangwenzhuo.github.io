@@ -7,7 +7,7 @@ Astro, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push 
 Each project is one Markdown file in `src/content/projects/`.
 
 1. Copy `stm32-car.md` and rename it (the file name becomes the URL: `/projects/<file-name>/`).
-2. Fill in the front matter at the top: `title`, `summary` (one sentence), `category` (`embedded`, `robotics` or `research`), `type`, `year`, `tags`, `order` (lower = earlier).
+2. Fill in the front matter at the top: `title`, `summary` (one sentence), `areas` (one or more of the areas in `src/site.ts`, e.g. `[Embedded, Control]`), `year`, `tags` (tools and techniques), `order` (lower = earlier). `featured: true` puts a project in the large tile at the top of the home page; the home page shows the first three (featured first, then by `order`).
 3. Put images next to it in a folder, e.g. `src/content/projects/my-project/cover.jpg`, and set `cover: ./my-project/cover.jpg` and `coverAlt`.
 4. Write the page under four headings: Problem, Approach, Challenges, Results & what I learned.
 
@@ -40,12 +40,12 @@ npm run dev
 
 ```
 src/
-  site.ts                 your details + category list (the only place categories are defined)
+  site.ts                 your details + the list of areas (the only place areas are defined)
   content.config.ts       front-matter schema for project files
   content/projects/*.md   one file per project
   lib/projects.ts         sorting, grouping, prev/next, "Now" label
   layouts/Base.astro      <head>, fonts, early theme script
-  components/             ProfileSidebar, ProjectMosaic, ProjectRow, ProjectList,
+  components/             SiteHeader, HeroShowcase (home-page pictures), ProjectCard, ProjectList,
                           ProjectPager, Prose (article typography), Cover, SiteHeader, ThemeToggle, SiteFooter
   pages/index.astro       home page
   pages/projects/[slug].astro  project page
