@@ -43,8 +43,9 @@ const groups = groupByCategory(projects);
   .ch { color: var(--accent-text); }
   .rows { display: flex; flex-direction: column; gap: 48px; }
 
+  /* Stacked: plain block flow. (A column flexbox here let some browsers size
+     the side column at the wrong width and cut its height short.) */
   @media (max-width: 999px) {
-    .layout { flex-direction: column; gap: 0; }
-    .main { flex: none; }
+    .layout { display: block; }
   }
 </style>
