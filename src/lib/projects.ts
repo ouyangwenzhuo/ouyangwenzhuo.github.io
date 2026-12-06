@@ -13,8 +13,8 @@ export const projectUrl = (p: Project) => `/projects/${p.id}/`;
 
 export const isInProgress = (p: Project) => p.data.status === 'in-progress';
 
-/** "Now" for work in progress, otherwise the year. */
-export const whenLabel = (p: Project) => (isInProgress(p) ? 'Now' : p.data.year);
+/** The year. Work in progress shows an "In progress" badge instead (see StatusBadge). */
+export const whenLabel = (p: Project) => p.data.year;
 
 /** The project's areas in the order listed in site.ts, e.g. "Embedded · Control". */
 export const areaLabel = (p: Project) => areas.filter((a) => p.data.areas.includes(a)).join(' · ');

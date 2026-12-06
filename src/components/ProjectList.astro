@@ -1,6 +1,7 @@
 ---
 // The scannable index: one row per project (thumbnail / name / areas / year).
 import Cover from './Cover.astro';
+import StatusBadge from './StatusBadge.astro';
 import { projectUrl, whenLabel, areaLabel, type Project } from '../lib/projects';
 
 interface Props { projects: Project[]; }
@@ -13,7 +14,7 @@ const { projects } = Astro.props;
         <span class="thumb">
           <Cover src={p.data.cover} alt="" label="" ratio="4 / 3" widths={[96, 192]} sizes="96px" />
         </span>
-        <span class="n">{p.data.title}</span>
+        <span class="n">{p.data.title} <StatusBadge project={p} /></span>
         <span class="t">{areaLabel(p)}</span>
         <span class="y mono">{whenLabel(p)}</span>
       </a>
