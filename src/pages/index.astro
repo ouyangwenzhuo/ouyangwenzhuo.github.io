@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import HeroShowcase from '../components/HeroShowcase.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectList from '../components/ProjectList.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import EmailLink from '../components/EmailLink.astro';
 import { site } from '../site';
 import { getProjects, showcase } from '../lib/projects';
 
@@ -22,21 +23,18 @@ const projects = await getProjects();
           <a class="btn" href={site.cv} download={site.cvFileName}>Download CV (PDF)</a>
           <div class="links">
             {site.links.map((l) => <a href={l.href} target="_blank" rel="me noopener">{l.label}</a>)}
-            <a href={`mailto:${site.email}`}>Email</a>
+            <EmailLink />
           </div>
         </div>
       </div>
-      <HeroShowcase projects={showcase(projects)} />
+      <HeroShowcase projects={showcase(projects, 5)} />
     </section>
 
     <section aria-labelledby="projects-h">
       <div class="section-head">
         <h2 id="projects-h">Projects</h2>
-        <a href="/projects/">All projects →</a>
       </div>
-      <div class="grid">
-        {projects.map((p) => <ProjectCard project={p} />)}
-      </div>
+      <ProjectList projects={projects} />
     </section>
 
     <SiteFooter />
@@ -58,12 +56,10 @@ const projects = await getProjects();
   /* CV button, then the links as one row that never splits across lines. */
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 8px; font-size: 15px; }
   .links { display: flex; gap: 24px; white-space: nowrap; }
-  .links a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+  .links :global(a) { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
 
-  .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 40px; border-bottom: 1px solid var(--ink); }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 28px; }
   .section-head h2 { margin: 0; font-size: 28px; font-weight: 600; }
-  .section-head a { font-size: 15px; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 56px 40px; }
 
   @media (max-width: 899px) {
     .hero { grid-template-columns: minmax(0, 1fr); }

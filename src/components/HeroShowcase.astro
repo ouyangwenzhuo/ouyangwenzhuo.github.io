@@ -1,6 +1,6 @@
 ---
-// The picture block beside the intro: one large tile and two small ones,
-// split by the golden ratio (1.618 : 1).
+// The picture block beside the intro: one large square tile and up to four
+// small square tiles in a 2 x 2 block beside it.
 import Cover from './Cover.astro';
 import { projectUrl, type Project } from '../lib/projects';
 
@@ -13,14 +13,14 @@ const { projects } = Astro.props;
       <Cover
         src={p.data.cover}
         alt={p.data.coverAlt}
-        label={i === 0 ? `${p.data.title} · photo or looping video` : p.data.title}
+        label={i === 0 ? p.data.title : (p.data.short ?? p.data.title)}
         ratio="auto"
         position={p.data.coverPosition}
-        widths={i === 0 ? [480, 800, 1200] : [320, 640]}
-        sizes={i === 0 ? '(min-width: 1000px) 420px, 62vw' : '(min-width: 1000px) 260px, 38vw'}
+        widths={i === 0 ? [480, 800, 1200] : [240, 480]}
+        sizes={i === 0 ? '(min-width: 1000px) 400px, 50vw' : '(min-width: 1000px) 200px, 25vw'}
         eager
       />
-      <span class="cap">{p.data.title}</span>
+      <span class="cap">{i === 0 ? p.data.title : (p.data.short ?? p.data.title)}</span>
     </a>
   ))}
 </div>
@@ -28,9 +28,9 @@ const { projects } = Astro.props;
 <style>
   .show {
     display: grid; gap: 10px;
-    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
-    aspect-ratio: 1.618 / 1;
+    aspect-ratio: 2 / 1;
   }
   .tile { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; }
   .tile.big { grid-row: span 2; }
@@ -40,9 +40,16 @@ const { projects } = Astro.props;
   .cap {
     position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px;
     background: color-mix(in srgb, var(--bg) 88%, transparent);
-    font-size: 14px; font-weight: 600; color: var(--ink);
+    font-size: 13px; font-weight: 600; color: var(--ink);
     opacity: 0; transition: opacity 0.2s;
   }
   .tile:hover .cap, .tile:focus-visible .cap { opacity: 1; }
   @media (hover: none) { .cap { opacity: 1; } }
+</style>
+<style>
+  /* Small phone tiles are too narrow for any text. */
+  @media (max-width: 599px) {
+    .tile:not(.big) .cap, .tile:not(.big) :global(.media-ph) { font-size: 0; }
+    .tile:not(.big) .cap { display: none; }
+  }
 </style>

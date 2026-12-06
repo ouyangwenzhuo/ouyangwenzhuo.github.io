@@ -1,0 +1,22 @@
+---
+// Email link that also copies the address, because a mailto: link does nothing
+// on computers without a mail app set up (common with web mail).
+import { site } from '../site';
+
+interface Props { label?: string; }
+const { label = 'Email' } = Astro.props;
+---
+<a class="email-link" href={`mailto:${site.email}`} data-email={site.email} data-label={label} aria-live="polite">{label}</a>
+
+<script>
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a.email-link')) {
+    let timer: number | undefined;
+    a.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(a.dataset.email!); } catch { return; }
+      a.textContent = "Copied ✓";
+      a.title = a.dataset.email!;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { a.textContent = a.dataset.label!; }, 2500);
+    });
+  }
+</script>

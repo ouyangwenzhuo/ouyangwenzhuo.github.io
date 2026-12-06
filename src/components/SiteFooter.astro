@@ -1,5 +1,6 @@
 ---
 import { site } from '../site';
+import EmailLink from './EmailLink.astro';
 
 interface Props { withLinks?: boolean; }
 const { withLinks = false } = Astro.props;
@@ -9,7 +10,7 @@ const { withLinks = false } = Astro.props;
   {withLinks && (
     <span class="links">
       {site.links.map((l) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
-      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <EmailLink label={site.email} />
     </span>
   )}
 </footer>

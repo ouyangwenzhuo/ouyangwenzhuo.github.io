@@ -11,7 +11,6 @@ const projects = await getProjects();
   <SiteHeader current="projects" />
   <main class="wrap page">
     <h1>Projects</h1>
-    <p class="count">{projects.length} projects</p>
     <ProjectList projects={projects} />
   </main>
   <div class="wrap"><SiteFooter withLinks /></div>
@@ -19,6 +18,5 @@ const projects = await getProjects();
 
 <style>
   .page { max-width: 1000px; padding-top: clamp(24px, 5vw, 56px); padding-bottom: 24px; }
-  h1 { margin: 0; font-size: clamp(40px, 6vw, 56px); line-height: 1.05; font-weight: 700; }
-  .count { margin: 12px 0 32px; font-size: 15px; color: var(--muted); }
+  h1 { margin: 0 0 28px; font-size: clamp(40px, 6vw, 56px); line-height: 1.05; font-weight: 700; }
 </style>

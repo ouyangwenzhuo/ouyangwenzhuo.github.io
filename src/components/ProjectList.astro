@@ -1,43 +1,84 @@
 ---
-// The scannable index: one row per project (thumbnail / name / areas / year).
+// The Projects page: one picture-led row per project, plus area filters.
+// Filtering is CSS only (radio buttons + :has), so it works without JavaScript.
 import Cover from './Cover.astro';
 import StatusBadge from './StatusBadge.astro';
-import { projectUrl, whenLabel, areaLabel, type Project } from '../lib/projects';
+import { areas } from '../site';
+import { projectUrl, areaLabel, type Project } from '../lib/projects';
 
 interface Props { projects: Project[]; }
 const { projects } = Astro.props;
+const slug = (a: string) => a.toLowerCase();
+const used = areas.filter((a) => projects.some((p) => p.data.areas.includes(a)));
+const filterCss = used
+  .map((a) => `.plist:has(#f-${slug(a)}:checked) .row:not(.a-${slug(a)}) { display: none; }`)
+  .join('\n');
 ---
-<ul class="list">
-  {projects.map((p) => (
-    <li>
-      <a href={projectUrl(p)}>
-        <span class="thumb">
-          <Cover src={p.data.cover} alt="" label="" position={p.data.coverPosition} ratio="4 / 3" widths={[96, 192]} sizes="96px" />
-        </span>
-        <span class="n">{p.data.title} <StatusBadge project={p} /></span>
-        <span class="t">{areaLabel(p)}</span>
-        <span class="y mono">{whenLabel(p)}</span>
-      </a>
-    </li>
-  ))}
-</ul>
+<div class="plist">
+  <fieldset class="filters">
+    <legend class="sr-only">Show projects in</legend>
+    <input type="radio" name="area" id="f-all" checked />
+    <label for="f-all">All <span>{projects.length}</span></label>
+    {used.map((a) => (
+      <>
+        <input type="radio" name="area" id={`f-${slug(a)}`} />
+        <label for={`f-${slug(a)}`}>{a} <span>{projects.filter((p) => p.data.areas.includes(a)).length}</span></label>
+      </>
+    ))}
+  </fieldset>
+
+  <ul class="rows">
+    {projects.map((p) => (
+      <li class:list={['row', p.data.areas.map((a) => `a-${slug(a)}`)]}>
+        <a href={projectUrl(p)}>
+          <span class="pic">
+            <Cover src={p.data.cover} alt={p.data.coverAlt} label={p.data.title} position={p.data.coverPosition} ratio="1.618 / 1" widths={[320, 640]} sizes="(min-width: 700px) 280px, 100vw" />
+          </span>
+          <span class="body">
+            <span class="areas">{areaLabel(p)}</span>
+            <span class="n">{p.data.title} <StatusBadge project={p} /></span>
+            <span class="s">{p.data.summary}</span>
+            {p.data.tags.length > 0 && <span class="tags">{p.data.tags.join(' · ')}</span>}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<Fragment set:html={`<style>${filterCss}</style>`} />
 
 <style>
-  .list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-  a {
-    display: grid; grid-template-columns: 72px minmax(0, 5fr) minmax(0, 4fr) 64px;
-    gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line);
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; border: 0; }
+  .filters input { position: absolute; opacity: 0; pointer-events: none; }
+  .filters label {
+    min-height: 40px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 0 16px; border: 1px solid var(--line-strong); cursor: pointer;
+    font-size: 15px; color: var(--ink-2);
   }
-  .thumb :global(.media-ph) { padding: 0; }
-  .n { font-weight: 600; font-size: 18px; }
-  .t, .y { color: var(--ink-3); }
-  .y { font-size: 14px; text-align: right; }
-  a:hover .n { color: var(--accent-text); }
-  @media (max-width: 600px) {
-    a { grid-template-columns: 56px minmax(0, 1fr) 48px; column-gap: 14px; row-gap: 2px; }
-    .thumb { grid-row: 1 / span 2; }
-    .n { grid-column: 2; font-size: 17px; }
-    .t { grid-column: 2; grid-row: 2; font-size: 14px; }
-    .y { grid-column: 3; grid-row: 1 / span 2; }
+  .filters label span { font-size: 13px; color: var(--muted); }
+  .filters label:hover { border-color: var(--ink); }
+  .filters input:checked + label { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .filters input:checked + label span { color: inherit; opacity: 0.7; }
+  .filters input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .rows { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .row a {
+    display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: center;
+    padding: 28px 0; border-top: 1px solid var(--line);
+  }
+  .row a:hover { color: inherit; }
+  .row a:hover .n { color: var(--accent-text); }
+  .pic :global(img), .pic :global(.media-ph) { display: block; width: 100%; }
+  .pic :global(.media-ph) { font-size: 13px; }
+  .body { display: flex; flex-direction: column; gap: 8px; }
+  .areas { font-size: 14px; color: var(--accent-text); }
+  .n { font-size: 24px; line-height: 1.25; font-weight: 600; }
+  .s { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+  .tags { font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 699px) {
+    .row a { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0; }
+    .n { font-size: 21px; }
   }
 </style>
