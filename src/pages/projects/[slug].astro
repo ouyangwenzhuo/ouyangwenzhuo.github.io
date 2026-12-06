@@ -41,10 +41,11 @@ const { Content } = await render(project);
         src={data.cover}
         alt={data.coverAlt}
         label={`${data.title} · hero photo or video`}
-        ratio="16 / 9"
+        ratio="natural"
         widths={[800, 1280, 1920]}
         sizes="(min-width: 1360px) 1264px, 100vw"
         eager
+        class="hero-img"
       />
     </div>
 
@@ -70,5 +71,8 @@ const { Content } = await render(project);
   .repo { font-size: 14px; color: var(--accent-text); }
 
   .hero { padding-bottom: 24px; }
+  /* The project page shows the whole photo, uncropped; tall photos are
+     capped in height and centred. */
+  .hero :global(.hero-img) { width: auto; max-width: 100%; max-height: min(80vh, 900px); margin: 0 auto; }
   .body { padding-top: 24px; padding-bottom: 48px; }
 </style>

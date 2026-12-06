@@ -7,7 +7,7 @@ interface Props { project: Project; }
 const { project: p } = Astro.props;
 ---
 <a class="card" href={projectUrl(p)}>
-  <Cover src={p.data.cover} alt={p.data.coverAlt} label={p.data.title} ratio="1.618 / 1" sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw" />
+  <Cover src={p.data.cover} alt={p.data.coverAlt} label={p.data.title} position={p.data.coverPosition} ratio="1.618 / 1" sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw" />
   <p class="meta"><span>{areaLabel(p)} · {whenLabel(p)}</span><StatusBadge project={p} /></p>
   <h3>{p.data.title}</h3>
   <p class="summary">{p.data.summary}</p>

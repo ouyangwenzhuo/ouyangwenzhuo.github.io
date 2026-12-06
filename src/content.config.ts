@@ -22,6 +22,8 @@ const projects = defineCollection({
       /** Image next to the Markdown file, e.g. ./self-balancing-robot/cover.jpg */
       cover: image().optional(),
       coverAlt: z.string().default(''),
+      /** Which part of the cover stays visible when cards crop it, e.g. "50% 70%" (CSS object-position). */
+      coverPosition: z.string().default('center'),
       /** Short label for the home-page thumbnail; defaults to the title. */
       short: z.string().optional(),
       repo: z.string().url().optional(),

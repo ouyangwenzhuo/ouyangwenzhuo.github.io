@@ -15,6 +15,7 @@ const { projects } = Astro.props;
         alt={p.data.coverAlt}
         label={i === 0 ? `${p.data.title} · photo or looping video` : p.data.title}
         ratio="auto"
+        position={p.data.coverPosition}
         widths={i === 0 ? [480, 800, 1200] : [320, 640]}
         sizes={i === 0 ? '(min-width: 1000px) 420px, 62vw' : '(min-width: 1000px) 260px, 38vw'}
         eager

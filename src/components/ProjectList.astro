@@ -12,7 +12,7 @@ const { projects } = Astro.props;
     <li>
       <a href={projectUrl(p)}>
         <span class="thumb">
-          <Cover src={p.data.cover} alt="" label="" ratio="4 / 3" widths={[96, 192]} sizes="96px" />
+          <Cover src={p.data.cover} alt="" label="" position={p.data.coverPosition} ratio="4 / 3" widths={[96, 192]} sizes="96px" />
         </span>
         <span class="n">{p.data.title} <StatusBadge project={p} /></span>
         <span class="t">{areaLabel(p)}</span>

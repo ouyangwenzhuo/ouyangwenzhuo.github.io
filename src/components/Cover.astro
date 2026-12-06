@@ -7,13 +7,16 @@ interface Props {
   src?: ImageMetadata;
   alt: string;
   label: string;
+  /** CSS aspect-ratio of the box; 'natural' keeps the photo's own shape (no cropping). */
   ratio?: string;
+  /** Which part of the photo stays in view when it is cropped (CSS object-position). */
+  position?: string;
   widths?: number[];
   sizes?: string;
   eager?: boolean;
   class?: string;
 }
-const { src, alt, label, ratio = '16 / 10', widths = [480, 800, 1200], sizes = '(min-width: 900px) 50vw, 100vw', eager = false, class: cls = '' } = Astro.props;
+const { src, alt, label, ratio = '16 / 10', position = 'center', widths = [480, 800, 1200], sizes = '(min-width: 900px) 50vw, 100vw', eager = false, class: cls = '' } = Astro.props;
 ---
 {src ? (
   <Image
@@ -23,10 +26,10 @@ const { src, alt, label, ratio = '16 / 10', widths = [480, 800, 1200], sizes = '
     sizes={sizes}
     loading={eager ? 'eager' : 'lazy'}
     class={`cover ${cls}`}
-    style={`aspect-ratio: ${ratio}`}
+    style={`aspect-ratio: ${ratio === 'natural' ? `${src.width} / ${src.height}` : ratio}; object-position: ${position}`}
   />
 ) : (
-  <div class={`media-ph ${cls}`} style={`aspect-ratio: ${ratio}`} role="img" aria-label={`${label} (image coming soon)`}>
+  <div class={`media-ph ${cls}`} style={`aspect-ratio: ${ratio === 'natural' ? '16 / 9' : ratio}`} role="img" aria-label={`${label} (image coming soon)`}>
     {label}
   </div>
 )}
