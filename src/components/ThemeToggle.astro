@@ -52,8 +52,11 @@
       const next = root.dataset.scheme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme', next); } catch {}
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (document.startViewTransition && !reduce) document.startViewTransition(() => set(next));
-      else set(next);
+      if (document.startViewTransition && !reduce) {
+        root.classList.add('theme-switching');
+        const t = document.startViewTransition(() => set(next));
+        t.finished.finally(() => root.classList.remove('theme-switching'));
+      } else set(next);
     });
   }
   // Follow system changes until the visitor has picked a theme themselves.
