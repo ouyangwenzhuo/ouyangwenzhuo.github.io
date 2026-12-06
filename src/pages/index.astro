@@ -32,7 +32,7 @@ const groups = groupByCategory(projects);
 </Base>
 
 <style>
-  .layout { display: flex; flex-wrap: wrap; gap: 64px; }
+  .layout { display: flex; gap: clamp(40px, 5vw, 64px); }
   .main { flex: 999 1 560px; min-width: 0; padding: 8px 0 16px; }
   .group { padding-bottom: 56px; }
   .group-head {
