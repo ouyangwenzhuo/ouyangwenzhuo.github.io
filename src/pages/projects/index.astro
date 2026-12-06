@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { getProjects, groupByCategory } from '../../lib/projects';
+
+const projects = await getProjects();
+const groups = groupByCategory(projects);
+---
+<Base title="Projects" description="All projects, grouped by area.">
+  <SiteHeader current="projects" />
+  <main class="wrap page">
+    <h1>Projects</h1>
+    <p class="label count">{projects.length} projects · {groups.length} areas</p>
+    {groups.map((g) => (
+      <section aria-labelledby={`g-${g.key}`}>
+        <h2 class="label group-head" id={`g-${g.key}`}>{g.name}</h2>
+        <ProjectList projects={g.items} />
+      </section>
+    ))}
+  </main>
+  <div class="wrap"><SiteFooter withLinks /></div>
+</Base>
+
+<style>
+  .page { max-width: 1000px; padding-top: clamp(24px, 5vw, 56px); padding-bottom: 24px; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 56px); line-height: 1.05; font-weight: 700; }
+  .count { margin: 12px 0 0; }
+  section { margin-top: 48px; }
+  .group-head { margin: 0 0 12px; font-weight: 400; letter-spacing: 0; color: var(--accent-text); }
+</style>

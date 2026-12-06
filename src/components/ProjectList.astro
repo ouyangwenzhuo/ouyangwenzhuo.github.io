@@ -1,36 +1,42 @@
 ---
-// The scannable index: one row per project (name / type / year).
+// The scannable index: one row per project (thumbnail / name / type / year).
+import Cover from './Cover.astro';
 import { projectUrl, whenLabel, type Project } from '../lib/projects';
 
 interface Props { projects: Project[]; }
 const { projects } = Astro.props;
 ---
-<section id="all" class="all" aria-labelledby="all-h">
-  <h2 id="all-h">All projects</h2>
-  <ul>
-    {projects.map((p) => (
-      <li>
-        <a href={projectUrl(p)}>
-          <span class="n">{p.data.title}</span>
-          <span class="t">{p.data.type}</span>
-          <span class="y mono">{whenLabel(p)}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
-</section>
+<ul class="list">
+  {projects.map((p) => (
+    <li>
+      <a href={projectUrl(p)}>
+        <span class="thumb">
+          <Cover src={p.data.cover} alt="" label="" ratio="4 / 3" widths={[96, 192]} sizes="96px" />
+        </span>
+        <span class="n">{p.data.title}</span>
+        <span class="t">{p.data.type}</span>
+        <span class="y mono">{whenLabel(p)}</span>
+      </a>
+    </li>
+  ))}
+</ul>
 
 <style>
-  .all { padding-top: 24px; }
-  h2 { margin: 0 0 20px; font-size: 30px; }
-  ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
-  a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 64px; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .n { font-weight: 600; }
+  .list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  a {
+    display: grid; grid-template-columns: 72px minmax(0, 5fr) minmax(0, 4fr) 64px;
+    gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line);
+  }
+  .thumb :global(.media-ph) { padding: 0; }
+  .n { font-weight: 600; font-size: 18px; }
   .t, .y { color: var(--ink-3); }
   .y { font-size: 14px; text-align: right; }
+  a:hover .n { color: var(--accent-text); }
   @media (max-width: 600px) {
-    a { grid-template-columns: minmax(0, 1fr) 56px; }
-    .t { grid-column: 1; grid-row: 2; font-size: 14px; }
-    .y { grid-row: 1 / span 2; grid-column: 2; }
+    a { grid-template-columns: 56px minmax(0, 1fr) 48px; column-gap: 14px; row-gap: 2px; }
+    .thumb { grid-row: 1 / span 2; }
+    .n { grid-column: 2; font-size: 17px; }
+    .t { grid-column: 2; grid-row: 2; font-size: 14px; }
+    .y { grid-column: 3; grid-row: 1 / span 2; }
   }
 </style>

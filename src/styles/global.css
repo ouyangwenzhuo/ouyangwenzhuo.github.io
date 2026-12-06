@@ -45,10 +45,11 @@
   --accent-text: #ffb000;
 }
 
-/* Theme switch: ThemeToggle runs a same-page view transition, which
+/* Every fade on the site (page-to-page and theme switch) lasts 0.5s.
+   Theme switch: ThemeToggle runs a same-page view transition, which
    cross-fades a snapshot of the whole page in one go (no per-element
    colour transitions, so nothing flickers). */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; }
 
 /* Native cross-page fade; no JavaScript involved. */
 @view-transition { navigation: auto; }

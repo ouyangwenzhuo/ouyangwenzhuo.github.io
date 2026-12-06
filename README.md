@@ -11,8 +11,17 @@ Each project is one Markdown file in `src/content/projects/`.
 3. Put images next to it in a folder, e.g. `src/content/projects/my-project/cover.jpg`, and set `cover: ./my-project/cover.jpg` and `coverAlt`.
 4. Write the page under four headings: Problem, Approach, Challenges, Results & what I learned.
 
-In the body, an image is `![what it shows](./my-project/photo.jpg)`. A video goes in `public/media/` and is embedded with
-`<video src="/media/clip.mp4" autoplay muted loop playsinline></video>`.
+### Files: where they go
+
+| What | Where | How to use it |
+|---|---|---|
+| CV | `public/cv.pdf` | Replace the file; the download button always points to it. |
+| Project images (jpg, png, webp) | `src/content/projects/<project>/` | Cover: `cover: ./<project>/cover.jpg` in front matter. In the body: `![what it shows](./<project>/photo.jpg)`. Astro compresses and resizes them. |
+| Videos and animations (mp4) | `public/media/<project>/` | `<video src="/media/<project>/clip.mp4" autoplay muted loop playsinline></video>` plays like a GIF; use `controls preload="metadata"` instead for a normal player. |
+
+Prefer MP4 over GIF: it is usually about a tenth of the size. Keep each video under ~10 MB (720p, H.264, a few seconds to 20 s); GitHub refuses files over 100 MB.
+
+`stm32-car.md` has a comment with copy-paste examples, including captions and side-by-side pictures.
 
 Set `draft: true` to hide a project from the live site.
 

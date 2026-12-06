@@ -19,6 +19,30 @@ short: STM32 car
 
 <div class="placeholder">Video · the car doing the task (10–20 s loop)</div>
 
+<!--
+  How to add media (delete this comment when done):
+
+  Image (file in src/content/projects/stm32-car/):
+  ![The car on the test track](./stm32-car/track.jpg)
+
+  Silent looping clip, plays like a GIF (file in public/media/stm32-car/):
+  <video src="/media/stm32-car/demo.mp4" autoplay muted loop playsinline></video>
+
+  Video with play controls:
+  <video src="/media/stm32-car/full-run.mp4" controls preload="metadata"></video>
+
+  Caption under any of them:
+  <p class="caption">What the viewer should notice.</p>
+
+  Two pictures side by side:
+  <div class="media-grid">
+
+  ![Before](./stm32-car/before.png)
+  ![After](./stm32-car/after.png)
+
+  </div>
+-->
+
 ## Approach
 
 [How you built it. Keep each point short; a recruiter skims this.]

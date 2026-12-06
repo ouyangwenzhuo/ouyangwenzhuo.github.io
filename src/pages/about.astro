@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Prose from '../components/Prose.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../site';
+// The page text lives in Markdown so it can be edited without touching code.
+import { Content } from '../content/pages/about.md';
+---
+<Base title="About" description={`About ${site.name}: ${site.positioning.join(' · ')}`}>
+  <SiteHeader current="about" />
+  <main class="wrap page">
+    <h1>About</h1>
+    <p class="pos">{site.positioning.join(' · ')} · {site.location}</p>
+    <Prose><Content /></Prose>
+    <ul class="contact mono">
+      <li><a class="btn" href={site.cv}>Download CV (PDF)</a></li>
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      {site.links.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></li>)}
+    </ul>
+  </main>
+  <div class="wrap"><SiteFooter /></div>
+</Base>
+
+<style>
+  .page { max-width: 1000px; padding-top: clamp(24px, 5vw, 56px); padding-bottom: 24px; }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 56px); line-height: 1.05; font-weight: 700; }
+  .pos { margin: 12px 0 8px; color: var(--muted); }
+  .page :global(.prose > p:first-child) { font-size: 20px; line-height: 1.55; color: var(--ink); }
+  .contact { list-style: none; margin: 40px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 14px; }
+  .contact a:not(.btn) { min-height: 44px; display: inline-flex; align-items: center; }
+</style>

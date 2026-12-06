@@ -4,7 +4,7 @@ import { site } from '../site';
 
 interface Props { title?: string; description?: string; }
 const { title, description = `${site.name} — ${site.positioning.join(' · ')}` } = Astro.props;
-const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.positioning[0]}`;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.positioning.join(' · ')}`;
 ---
 <!doctype html>
 <html lang="en">

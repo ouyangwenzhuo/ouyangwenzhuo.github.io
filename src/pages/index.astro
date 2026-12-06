@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import ProfileSidebar from '../components/ProfileSidebar.astro';
 import ProjectRow from '../components/ProjectRow.astro';
-import ProjectList from '../components/ProjectList.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { getProjects, groupByCategory } from '../lib/projects';
 
@@ -27,7 +26,6 @@ const groups = groupByCategory(projects);
         </section>
       ))}
 
-      <ProjectList projects={projects} />
       <SiteFooter />
     </main>
   </div>
