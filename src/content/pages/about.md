@@ -15,7 +15,7 @@ I’m a Master of Engineering student in Electrical and Computer Engineering at 
 | CPEN 502 | Architecture for Learning Systems | Completed, Fall 2026 |
 | CPSC 532 | Topics in Artificial Intelligence | Completed, Fall 2026 |
 | MECH 540 | Topics in Mechatronics, Manufacturing, Controls, Automation | Completed, Fall 2026 (grade pending) |
-| CPSC 538 | Topics in Computer Systems | Enrolled |
+| CPSC 538 | Topics in Computer Systems: Real-Time Computing (RTOS) | Enrolled |
 | MECH 525 | Instrumentation for Mechatronic Systems | Enrolled |
 | EECE 571 | Electrical Engineering Seminar and Special Problems | Enrolled |
 
