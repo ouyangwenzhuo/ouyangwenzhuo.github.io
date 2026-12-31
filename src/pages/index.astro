@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import LeadProject from '../components/LeadProject.astro';
+import HeroShowcase from '../components/HeroShowcase.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import EmailLink from '../components/EmailLink.astro';
 import { site } from '../site';
-import { getProjects, leadProject } from '../lib/projects';
+import { getProjects, showcase } from '../lib/projects';
 
 const projects = await getProjects();
-const lead = leadProject(projects);
 ---
 <Base>
   <SiteHeader current="home" />
@@ -28,14 +27,14 @@ const lead = leadProject(projects);
           </div>
         </div>
       </div>
-      <LeadProject project={lead} />
+      <HeroShowcase projects={showcase(projects, 5)} />
     </section>
 
     <section aria-labelledby="projects-h">
       <div class="section-head">
-        <h2 id="projects-h">More projects</h2>
+        <h2 id="projects-h">Projects</h2>
       </div>
-      <ProjectList projects={projects.filter((p) => p !== lead)} filters={false} />
+      <ProjectList projects={projects} />
     </section>
 
     <SiteFooter />
@@ -51,16 +50,16 @@ const lead = leadProject(projects);
     padding: clamp(32px, 6vw, 72px) 0 clamp(56px, 8vw, 96px);
   }
   .intro { display: flex; flex-direction: column; gap: 20px; max-width: 460px; }
-  .hello { margin: 0 0 -12px; font-size: 20px; font-weight: 500; color: var(--muted); }
-  h1 { margin: 0; font-size: clamp(48px, 6vw, 64px); line-height: 1; font-weight: 700; letter-spacing: -0.025em; }
-  .pos { margin: 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); }
+  .hello { margin: 0 0 -12px; font-size: var(--t-lead); color: var(--muted); }
+  h1 { margin: 0; font-size: clamp(46px, 5vw, 58px); line-height: 1.05; font-weight: 400; letter-spacing: -0.02em; }
+  .pos { margin: 0; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); }
   /* CV button, then the links as one row that never splits across lines. */
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 8px; font-size: 15px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 8px; font-size: var(--t-small); }
   .links { display: flex; gap: 24px; white-space: nowrap; }
   .links :global(a) { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
 
   .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding-bottom: 16px; margin-bottom: 28px; }
-  .section-head h2 { margin: 0; font-size: 28px; font-weight: 600; }
+  .section-head h2 { margin: 0; font-size: var(--t-h2); font-weight: 400; }
 
   @media (max-width: 899px) {
     .hero { grid-template-columns: minmax(0, 1fr); }

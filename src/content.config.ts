@@ -34,8 +34,6 @@ const projects = defineCollection({
         limitLabel: z.string(),
         how: z.string(),
       }).optional(),
-      /** false = listed by name only, no page yet. Set to true (or delete) when the write-up is ready. */
-      writeup: z.boolean().default(true),
       /** Lower numbers come first. */
       order: z.number(),
       status: z.enum(['done', 'in-progress']).default('done'),

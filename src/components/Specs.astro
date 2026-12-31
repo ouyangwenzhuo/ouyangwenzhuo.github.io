@@ -9,7 +9,7 @@ const { specs } = Astro.props;
 
 <style>
   .specs { margin: 0; border-top: 1px solid var(--line); }
-  .specs div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+  .specs div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: var(--t-small); line-height: 1.5; }
   dt { color: var(--muted); }
-  dd { margin: 0; color: var(--ink); font-weight: 500; }
+  dd { margin: 0; color: var(--ink); }
 </style>

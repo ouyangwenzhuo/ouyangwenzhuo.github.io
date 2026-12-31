@@ -5,10 +5,10 @@ interface Props { prev: Project; next: Project; }
 const { prev, next } = Astro.props;
 ---
 <nav class="pager" aria-label="More projects">
-  {prev.id !== next.id && <a href={projectUrl(prev)} class="prev" rel="prev">
+  <a href={projectUrl(prev)} class="prev" rel="prev">
     <span class="label">Previous project</span>
     <span class="title">← {prev.data.title}</span>
-  </a>}
+  </a>
   <a href={projectUrl(next)} class="next" rel="next">
     <span class="label">Next project</span>
     <span class="title">{next.data.title} →</span>
@@ -19,7 +19,7 @@ const { prev, next } = Astro.props;
   .pager { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 40px; }
   a { display: flex; flex-direction: column; gap: 6px; padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .next { text-align: right; align-items: flex-end; }
-  .title { font-family: var(--head); font-size: clamp(22px, 3vw, 32px); line-height: 1.15; font-weight: 700; }
+  .title { font-size: var(--t-h3); line-height: 1.25; }
   @media (max-width: 600px) {
     .next { text-align: left; align-items: flex-start; border-top: 0; }
   }

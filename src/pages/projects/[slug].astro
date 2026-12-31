@@ -11,10 +11,10 @@ import Flow from '../../components/Flow.astro';
 import Specs from '../../components/Specs.astro';
 import Proof from '../../components/Proof.astro';
 import { render } from 'astro:content';
-import { getProjects, neighbours, withPage, whenLabel, areaLabel, type Project } from '../../lib/projects';
+import { getProjects, neighbours, whenLabel, areaLabel, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  const projects = withPage(await getProjects());
+  const projects = await getProjects();
   return projects.map((project, i) => ({
     params: { slug: project.id },
     props: { project, ...neighbours(projects, i) },
@@ -46,22 +46,22 @@ const { Content } = await render(project);
       </div>
     )}
 
-    {data.demo === 'balance' && <section class="band"><div class="wrap"><BalanceDemo /></div></section>}
+    {data.demo === 'balance' && <section class="wrap"><div class="panel"><BalanceDemo /></div></section>}
 
     {data.highlights.length > 0 && (
       <section class="wrap sec">
-        <h2>Highlights</h2>
+        <h2 class="sr-only">Highlights</h2>
         <ul class="highlights">
           {data.highlights.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
         </ul>
       </section>
     )}
 
-    {data.proof && <section class="band"><div class="wrap narrow"><Proof proof={data.proof} large /></div></section>}
+    {data.proof && <section class="wrap sec"><Proof proof={data.proof} /></section>}
 
     {data.flow.length > 0 && <section class="wrap sec"><h2>How it works</h2><Flow paths={data.flow} /></section>}
 
-    {data.specs.length > 0 && <section class="wrap sec narrow"><h2>Under the hood</h2><Specs specs={data.specs} /></section>}
+    {data.specs.length > 0 && <section class="wrap sec"><h2>Under the hood</h2><Specs specs={data.specs} /></section>}
 
     <div class="wrap body">
       <Prose><Content /></Prose>
@@ -74,23 +74,22 @@ const { Content } = await render(project);
 </Base>
 
 <style>
-  .head { text-align: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 6vw, 72px); display: flex; flex-direction: column; align-items: center; gap: 20px; }
-  h1 { margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .name:not(:only-child) { font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
-  .headline, .name:only-child { font-size: clamp(42px, 7.4vw, 88px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; max-width: 13ch; }
-  .name:only-child { max-width: 20ch; }
-  .lede { margin: 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
-  .when { margin: 0; font-size: 15px; color: var(--muted); }
+  /* One 960px column. Sections are separated by space; only the demo sits on a panel. */
+  main > * { max-width: calc(960px + 2 * var(--pad)); }
+  .head { text-align: center; padding-top: clamp(40px, 6vw, 80px); padding-bottom: clamp(36px, 4vw, 56px); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  h1 { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .name:not(:only-child) { font-size: var(--t-lead); line-height: 1.3; letter-spacing: 0; color: var(--accent-text); }
+  .headline, .name:only-child { font-size: var(--t-h1); line-height: 1.12; letter-spacing: -0.018em; }
+  .lede { margin: 0; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-3); max-width: 44ch; text-wrap: balance; }
+  .when { margin: 0; font-size: var(--t-small); color: var(--muted); }
   .hero { padding-bottom: 48px; }
-  .hero :global(.hero-img) { width: auto; max-width: 100%; max-height: min(80vh, 900px); margin: 0 auto; }
+  .hero :global(.hero-img) { width: auto; max-width: 100%; max-height: min(80vh, 900px); margin: 0 auto; border-radius: 16px; }
 
-  .band { background: var(--panel); padding: clamp(40px, 6vw, 72px) 0; }
-  .sec { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
-  .sec + .sec { padding-top: 0; }
-  .sec h2 { margin: 0 0 32px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 700; }
-  .sec, .narrow { max-width: 1000px; }
-  .highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 48px; }
-  .highlights h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; }
-  .highlights p { margin: 0; color: var(--ink-2); }
-  .body { max-width: 1000px; padding-bottom: 48px; }
+  .panel { background: var(--panel); border-radius: 20px; padding: clamp(20px, 4vw, 48px); }
+  .sec { padding-top: clamp(56px, 7vw, 88px); }
+  .sec h2 { margin: 0 0 28px; font-size: var(--t-h2); line-height: 1.2; text-align: center; }
+  .highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 32px 44px; }
+  .highlights h3 { margin: 0 0 6px; font-size: var(--t-h3); line-height: 1.25; }
+  .highlights p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-3); }
+  .body { padding-top: clamp(56px, 7vw, 88px); padding-bottom: 56px; }
 </style>

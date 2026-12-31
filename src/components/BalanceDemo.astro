@@ -69,8 +69,8 @@
     ctx.save();
     ctx.rotate(robot.th);
     ctx.fillStyle = ink;
-    ctx.fillRect(-5, -body, 10, body);
-    for (const y of [0.42, 0.7, 1]) ctx.fillRect(-34, -body * y, 68, 9);
+    ctx.fillRect(-3, -body, 6, body);
+    for (const y of [0.42, 0.7, 1]) ctx.fillRect(-30, -body * y, 60, 6);
     ctx.fillStyle = accent; ctx.fillRect(-22, -body * 0.7 - 16, 44, 13);
     ctx.restore();
     ctx.rotate(px / r);
@@ -90,7 +90,7 @@
       if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
     });
     ctx.stroke();
-    ctx.fillStyle = muted; ctx.font = '13px Inter, system-ui, sans-serif';
+    ctx.fillStyle = muted; ctx.font = `15px ${getComputedStyle(document.body).fontFamily}`;
     ctx.fillText('Lean angle, last 6 s', 0, h - traceH + 8);
   }
 
@@ -134,17 +134,18 @@
 
 <style>
   .demo { display: flex; flex-direction: column; gap: 16px; max-width: 1000px; margin: 0 auto; }
-  h2 { margin: 0 0 6px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 700; }
-  .top p { margin: 0; font-size: 19px; color: var(--ink-2); }
-  canvas { width: 100%; height: 350px; display: block; }
+  h2 { margin: 0 0 6px; font-size: var(--t-h2); line-height: 1.2; }
+  .top { text-align: center; }
+  .top p { margin: 0; color: var(--ink-3); }
+  canvas { width: 100%; height: 320px; display: block; }
   .ctl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; }
   .btns { display: flex; gap: 10px; }
   button { font-family: inherit; cursor: pointer; border: 0; }
-  .plain { min-height: 48px; padding: 0 18px; background: none; border: 1px solid var(--line-strong); color: var(--ink); font-size: 15px; font-weight: 600; }
+  .plain { min-height: 44px; padding: 0 20px; border-radius: 22px; background: none; border: 1px solid var(--line-strong); color: var(--ink); font-size: var(--t-small); font-weight: 600; }
   .plain:hover { border-color: var(--ink); }
-  label { flex: 1 1 260px; max-width: 440px; font-size: 15px; color: var(--ink-2); }
+  label { flex: 1 1 260px; max-width: 440px; font-size: var(--t-small); color: var(--ink-2); }
   output { float: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
   input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--accent); }
-  .status { margin: 0; font-weight: 600; }
-  .note { margin: 0; font-size: 14px; color: var(--muted); }
+  .status { margin: 0; font-size: var(--t-small); }
+  .note { margin: 0; font-size: var(--t-small); color: var(--muted); }
 </style>
