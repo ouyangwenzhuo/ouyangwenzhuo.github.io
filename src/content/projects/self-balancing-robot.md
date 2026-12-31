@@ -5,6 +5,7 @@ areas: [Embedded, Control]
 year: "2026"
 tags: [STM32F103, Embedded C, Cascaded PID, I2C, ROS, C++, Python]
 order: 2
+status: bench-tested
 sketch: balance
 headline: Balancing on a 10 ms deadline.
 demo: balance

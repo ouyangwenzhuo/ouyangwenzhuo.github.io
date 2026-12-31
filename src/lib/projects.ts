@@ -14,9 +14,15 @@ export const projectUrl = (p: Project) => `/projects/${p.id}/`;
 /** Projects with a page of their own. The others appear on the cards only. */
 export const withPage = (projects: Project[]) => projects.filter((p) => p.data.page);
 
-/** Badge text, or undefined for finished work. */
+/** Badge text, from least to most finished. */
 export const statusLabel = (p: Project) =>
-  ({ 'in-progress': 'In progress', prototype: 'Working prototype', done: undefined })[p.data.status];
+  ({
+    'in-progress': 'In progress',
+    prototype: 'Prototype',
+    'bench-tested': 'Bench-tested',
+    'field-tested': 'Field-tested',
+    complete: 'Complete',
+  })[p.data.status];
 
 /** The year. Work in progress shows an "In progress" badge instead (see StatusBadge). */
 export const whenLabel = (p: Project) => p.data.year;

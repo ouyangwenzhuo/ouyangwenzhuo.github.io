@@ -1,12 +1,11 @@
 ---
-// In progress: no key results yet. Working prototype: the core works, still being
-// improved. Finished projects carry no mark.
+// How far a project has got: In progress, Prototype, Bench-tested, Field-tested, Complete.
 import { statusLabel, type Project } from '../lib/projects';
 
 interface Props { project: Project; }
 const { project } = Astro.props;
 ---
-{statusLabel(project) && <span class="badge">{statusLabel(project)}</span>}
+<span class="badge">{statusLabel(project)}</span>
 
 <style>
   .badge {
