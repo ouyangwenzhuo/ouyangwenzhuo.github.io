@@ -1,0 +1,15 @@
+---
+// Firmware facts of a project (MCU, language, buses...) as a plain two-column list.
+interface Props { specs: { label: string; value: string }[]; }
+const { specs } = Astro.props;
+---
+<dl class="specs">
+  {specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+</dl>
+
+<style>
+  .specs { margin: 0; border-top: 1px solid var(--line); }
+  .specs div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+  dt { color: var(--muted); }
+  dd { margin: 0; color: var(--ink); font-weight: 500; }
+</style>

@@ -6,11 +6,15 @@ import Prose from '../../components/Prose.astro';
 import ProjectPager from '../../components/ProjectPager.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import BalanceDemo from '../../components/BalanceDemo.astro';
+import Flow from '../../components/Flow.astro';
+import Specs from '../../components/Specs.astro';
+import Proof from '../../components/Proof.astro';
 import { render } from 'astro:content';
-import { getProjects, neighbours, whenLabel, areaLabel, type Project } from '../../lib/projects';
+import { getProjects, neighbours, withPage, whenLabel, areaLabel, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
+  const projects = withPage(await getProjects());
   return projects.map((project, i) => ({
     params: { slug: project.id },
     props: { project, ...neighbours(projects, i) },
@@ -27,27 +31,37 @@ const { Content } = await render(project);
 
   <main>
     <div class="wrap head">
-      <p class="label crumbs"><span class="cat">{areaLabel(project)}</span> · {whenLabel(project)} <StatusBadge project={project} /></p>
-      <h1>{data.title}</h1>
+      <h1>
+        <span class="name">{data.title}</span>
+        {data.headline && <span class="headline">{data.headline}</span>}
+      </h1>
       <p class="lede">{data.summary}</p>
-      <div class="meta">
-        <ul class="tags mono">{data.tags.map((t) => <li>{t}</li>)}</ul>
-        {data.repo && <a class="mono repo" href={data.repo} target="_blank" rel="noopener">Code on GitHub ↗</a>}
-      </div>
+      <p class="when">{areaLabel(project)} · {whenLabel(project)} <StatusBadge project={project} /></p>
+      {data.repo && <a class="btn" href={data.repo} target="_blank" rel="noopener">Code on GitHub</a>}
     </div>
 
-    <div class="wrap hero">
-      <Cover
-        src={data.cover}
-        alt={data.coverAlt}
-        label={`${data.title} · hero photo or video`}
-        ratio="natural"
-        widths={[800, 1280, 1920]}
-        sizes="(min-width: 1360px) 1264px, 100vw"
-        eager
-        class="hero-img"
-      />
-    </div>
+    {data.cover && (
+      <div class="wrap hero">
+        <Cover src={data.cover} alt={data.coverAlt} label={data.title} ratio="natural" widths={[800, 1280, 1920]} sizes="(min-width: 1360px) 1264px, 100vw" eager class="hero-img" />
+      </div>
+    )}
+
+    {data.demo === 'balance' && <section class="band"><div class="wrap"><BalanceDemo /></div></section>}
+
+    {data.highlights.length > 0 && (
+      <section class="wrap sec">
+        <h2>Highlights</h2>
+        <ul class="highlights">
+          {data.highlights.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
+        </ul>
+      </section>
+    )}
+
+    {data.proof && <section class="band"><div class="wrap narrow"><Proof proof={data.proof} large /></div></section>}
+
+    {data.flow.length > 0 && <section class="wrap sec"><h2>How it works</h2><Flow paths={data.flow} /></section>}
+
+    {data.specs.length > 0 && <section class="wrap sec narrow"><h2>Under the hood</h2><Specs specs={data.specs} /></section>}
 
     <div class="wrap body">
       <Prose><Content /></Prose>
@@ -60,19 +74,23 @@ const { Content } = await render(project);
 </Base>
 
 <style>
-  .head { max-width: 1000px; padding-top: clamp(32px, 6vw, 72px); padding-bottom: 40px; }
-  .crumbs { margin: 0 0 16px; }
-  .cat { color: var(--accent-text); }
-  h1 { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; font-weight: 700; }
-  .lede { margin: 20px 0 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
-  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; }
-  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
-  .tags li { border: 1px solid var(--line-strong); padding: 3px 8px; color: var(--ink-2); }
-  .repo { font-size: 14px; color: var(--accent-text); }
-
-  .hero { padding-bottom: 24px; }
-  /* The project page shows the whole photo, uncropped; tall photos are
-     capped in height and centred. */
+  .head { text-align: center; padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(40px, 6vw, 72px); display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  h1 { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .name:not(:only-child) { font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: 0; color: var(--ink-3); }
+  .headline, .name:only-child { font-size: clamp(42px, 7.4vw, 88px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; max-width: 13ch; }
+  .name:only-child { max-width: 20ch; }
+  .lede { margin: 0; font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 46ch; }
+  .when { margin: 0; font-size: 15px; color: var(--muted); }
+  .hero { padding-bottom: 48px; }
   .hero :global(.hero-img) { width: auto; max-width: 100%; max-height: min(80vh, 900px); margin: 0 auto; }
-  .body { padding-top: 24px; padding-bottom: 48px; }
+
+  .band { background: var(--panel); padding: clamp(40px, 6vw, 72px) 0; }
+  .sec { padding-top: clamp(56px, 8vw, 104px); padding-bottom: clamp(56px, 8vw, 104px); }
+  .sec + .sec { padding-top: 0; }
+  .sec h2 { margin: 0 0 32px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 700; }
+  .sec, .narrow { max-width: 1000px; }
+  .highlights { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px 48px; }
+  .highlights h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.2; }
+  .highlights p { margin: 0; color: var(--ink-2); }
+  .body { max-width: 1000px; padding-bottom: 48px; }
 </style>

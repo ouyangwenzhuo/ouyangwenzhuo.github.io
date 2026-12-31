@@ -4,6 +4,7 @@ summary: "[One sentence: the task on the UR7e arm.]"
 areas: [Robotics, Control]
 year: "20XX"
 tags: [Robot arm, Motion control]
+writeup: false
 order: 4
 status: done
 short: UR7e

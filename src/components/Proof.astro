@@ -1,0 +1,43 @@
+---
+// One measured before/after result. Bars are drawn to scale: the full track is the limit.
+interface Props {
+  proof: { title: string; unit: string; before: number; after: number; limit: number; limitLabel: string; how: string };
+  large?: boolean;
+}
+const { proof: p, large = false } = Astro.props;
+const rows = [
+  { name: 'Before', value: p.before, cls: 'before' },
+  { name: p.how, value: p.after, cls: 'after' },
+];
+---
+<figure class:list={['proof', { large }]}>
+  <figcaption>
+    <span class="t">{p.title}</span>
+    <span class="big">{p.before} → {p.after} {p.unit}</span>
+  </figcaption>
+  {rows.map((r) => (
+    <div class="bar">
+      <span class="name">{r.name}</span>
+      <span class="track"><span class={`fill ${r.cls}`} style={`width: ${(r.value / p.limit) * 100}%`}></span></span>
+      <span class="val">{r.value} {p.unit}</span>
+    </div>
+  ))}
+  <p class="scale">Full bar width = {p.limitLabel}</p>
+</figure>
+
+<style>
+  .proof { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+  .t { font-size: 15px; color: var(--muted); }
+  .big { font: 700 clamp(30px, 4vw, 40px)/1.15 var(--head); letter-spacing: -0.02em; color: var(--ink); }
+  .large .big { font-size: clamp(44px, 8vw, 88px); line-height: 1.05; }
+  .large .t { font-size: 19px; }
+  .large .track { height: 28px; background: var(--bg); }
+  .bar { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 4.2em; gap: 12px; align-items: center; font-size: 14px; color: var(--ink-2); }
+  .track { height: 18px; background: var(--panel); box-shadow: inset -2px 0 0 var(--line-strong); }
+  .fill { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+  .before { background: var(--faint); }
+  .after { background: var(--accent); }
+  .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .scale { margin: 0; font-size: 13px; color: var(--muted); }
+</style>

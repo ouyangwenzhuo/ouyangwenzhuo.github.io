@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import HeroShowcase from '../components/HeroShowcase.astro';
+import LeadProject from '../components/LeadProject.astro';
 import ProjectList from '../components/ProjectList.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import EmailLink from '../components/EmailLink.astro';
 import { site } from '../site';
-import { getProjects, showcase } from '../lib/projects';
+import { getProjects, leadProject } from '../lib/projects';
 
 const projects = await getProjects();
+const lead = leadProject(projects);
 ---
 <Base>
   <SiteHeader current="home" />
@@ -27,14 +28,14 @@ const projects = await getProjects();
           </div>
         </div>
       </div>
-      <HeroShowcase projects={showcase(projects, 5)} />
+      <LeadProject project={lead} />
     </section>
 
     <section aria-labelledby="projects-h">
       <div class="section-head">
-        <h2 id="projects-h">Projects</h2>
+        <h2 id="projects-h">More projects</h2>
       </div>
-      <ProjectList projects={projects} />
+      <ProjectList projects={projects.filter((p) => p !== lead)} filters={false} />
     </section>
 
     <SiteFooter />

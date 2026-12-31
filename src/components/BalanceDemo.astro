@@ -1,0 +1,150 @@
+---
+// The one interactive piece on the site: push the robot and slow the control
+// loop down to see why the period matters. Simulation only (lib/balance.js).
+---
+<div class="demo">
+  <div class="top">
+    <h2>Push it. Then slow the loop down.</h2>
+    <p>A late controller reacts to where the robot was, not where it is.</p>
+  </div>
+  <canvas id="bal" role="img" aria-label="Simulated two-wheeled robot balancing, with a trace of its lean angle"></canvas>
+  <div class="ctl">
+    <div class="btns">
+      <button type="button" class="btn" id="bal-push">Push</button>
+      <button type="button" class="plain" id="bal-reset">Reset</button>
+      <button type="button" class="plain" id="bal-pause">Pause</button>
+    </div>
+    <label for="bal-period">Control period <output id="bal-out" for="bal-period">10 ms</output>
+      <input type="range" id="bal-period" min="10" max="100" step="10" value="10" />
+    </label>
+  </div>
+  <p class="status" id="bal-status" role="status">Balancing</p>
+  <p class="note">Simplified simulation with its own gains, not the robot’s firmware or recorded data.</p>
+</div>
+
+<script>
+  import { createRobot, step, push } from '../lib/balance.js';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const canvas = $<HTMLCanvasElement>('bal');
+  const ctx = canvas.getContext('2d')!;
+  const slider = $<HTMLInputElement>('bal-period');
+  const pauseBtn = $<HTMLButtonElement>('bal-pause');
+  const status = $('bal-status');
+
+  let robot = createRobot();
+  let trace: number[] = [];
+  let dir = 1;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let visible = false;
+  let last = 0;
+  let raf = 0;
+
+  const period = () => Number(slider.value) / 1000;
+  const colour = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const say = (text: string) => { if (status.textContent !== text) status.textContent = text; };
+
+  function draw() {
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = devicePixelRatio || 1;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const ink = colour('--ink'), line = colour('--line-strong'), accent = colour('--accent'), muted = colour('--muted');
+    const traceH = 84, ground = h - traceH - 30, r = 26, body = Math.min(150, ground - r - 24);
+
+    // Ground, with marks that move past when the robot travels far.
+    ctx.strokeStyle = line; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, ground); ctx.lineTo(w, ground); ctx.stroke();
+    const px = robot.x * 700, limit = w / 2 - 90;
+    const shown = Math.max(-limit, Math.min(limit, px)), scroll = px - shown;
+    ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = ((w / 2 - scroll) % 40 + 40) % 40; x < w; x += 40) { ctx.moveTo(x, ground); ctx.lineTo(x, ground + 7); }
+    ctx.stroke();
+
+    // Robot: body leans about the wheel axle.
+    ctx.save();
+    ctx.translate(w / 2 + shown, ground - r);
+    ctx.save();
+    ctx.rotate(robot.th);
+    ctx.fillStyle = ink;
+    ctx.fillRect(-5, -body, 10, body);
+    for (const y of [0.42, 0.7, 1]) ctx.fillRect(-34, -body * y, 68, 9);
+    ctx.fillStyle = accent; ctx.fillRect(-22, -body * 0.7 - 16, 44, 13);
+    ctx.restore();
+    ctx.rotate(px / r);
+    ctx.fillStyle = colour('--panel'); ctx.strokeStyle = ink; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.arc(0, 0, r - 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-r + 6, 0); ctx.lineTo(r - 6, 0); ctx.stroke();
+    ctx.restore();
+
+    // Lean-angle trace, last 6 s, ±20°.
+    const mid = h - traceH / 2;
+    ctx.strokeStyle = line; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+    ctx.strokeStyle = accent; ctx.lineWidth = 2.5; ctx.beginPath();
+    trace.forEach((a, i) => {
+      const x = w - (trace.length - 1 - i) * (w / 360);
+      const y = mid - Math.max(-1, Math.min(1, a / 0.35)) * (traceH / 2 - 4);
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    });
+    ctx.stroke();
+    ctx.fillStyle = muted; ctx.font = '13px Inter, system-ui, sans-serif';
+    ctx.fillText('Lean angle, last 6 s', 0, h - traceH + 8);
+  }
+
+  let owed = 0;
+  function frame(now: number) {
+    owed += Math.min(0.05, (now - last) / 1000); last = now;
+    // One trace sample per 1/60 s of simulated time, whatever the display rate.
+    while (owed >= 1 / 60) {
+      owed -= 1 / 60;
+      step(robot, 0.0166, period());
+      trace.push(robot.th);
+      if (trace.length > 360) trace.shift();
+    }
+    draw();
+    if (robot.fallen) { say(`Fell over at a ${slider.value} ms period. Reset to try again.`); raf = 0; return; }
+    raf = requestAnimationFrame(frame);
+  }
+  function sync() {
+    const run = visible && !paused && !robot.fallen;
+    if (run && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    pauseBtn.textContent = paused ? 'Play' : 'Pause';
+    if (!robot.fallen) say(paused ? 'Paused' : 'Balancing');
+    draw();
+  }
+  function reset() { robot = createRobot(); trace = []; dir = 1; paused = false; sync(); }
+
+  $('bal-push').addEventListener('click', () => {
+    if (robot.fallen) reset();
+    paused = false; push(robot, dir); dir = -dir; sync();
+  });
+  $('bal-reset').addEventListener('click', reset);
+  pauseBtn.addEventListener('click', () => { if (!robot.fallen) { paused = !paused; sync(); } });
+  slider.addEventListener('input', () => { $('bal-out').textContent = `${slider.value} ms`; });
+  $('bal-out').textContent = `${slider.value} ms`;
+
+  new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; sync(); }).observe(canvas);
+  new ResizeObserver(draw).observe(canvas);
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-scheme'] });
+</script>
+
+<style>
+  .demo { display: flex; flex-direction: column; gap: 16px; max-width: 1000px; margin: 0 auto; }
+  h2 { margin: 0 0 6px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; font-weight: 700; }
+  .top p { margin: 0; font-size: 19px; color: var(--ink-2); }
+  canvas { width: 100%; height: 350px; display: block; }
+  .ctl { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; }
+  .btns { display: flex; gap: 10px; }
+  button { font-family: inherit; cursor: pointer; border: 0; }
+  .plain { min-height: 48px; padding: 0 18px; background: none; border: 1px solid var(--line-strong); color: var(--ink); font-size: 15px; font-weight: 600; }
+  .plain:hover { border-color: var(--ink); }
+  label { flex: 1 1 260px; max-width: 440px; font-size: 15px; color: var(--ink-2); }
+  output { float: right; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+  input { display: block; width: 100%; height: 32px; margin: 0; accent-color: var(--accent); }
+  .status { margin: 0; font-weight: 600; }
+  .note { margin: 0; font-size: 14px; color: var(--muted); }
+</style>
