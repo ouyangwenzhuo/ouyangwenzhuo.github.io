@@ -1,29 +1,13 @@
 ---
-title: UR7e
-summary: "[One sentence: the task on the UR7e arm.]"
-areas: [Robotics, Control]
-year: "20XX"
-tags: [Robot arm, Motion control]
-order: 4
-status: done
+title: UR7e & World Model
+summary: A world model applied to a UR7e robot arm.
+areas: [Other]
+tags: [Robot arm, World model]
+order: 6
+status: in-progress
+page: false
 short: UR7e
 cover: ./ur7e/cover.jpg
 coverPosition: 50% 75%
 coverAlt: UR7e robot arm on the lab bench, with a wrist camera and a red gripper finger
 ---
-
-## Problem
-
-[Coming soon.]
-
-## Approach
-
-[Coming soon.]
-
-## Challenges
-
-[Coming soon.]
-
-## Results & what I learned
-
-[Coming soon.]

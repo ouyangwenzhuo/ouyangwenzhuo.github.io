@@ -1,0 +1,84 @@
+---
+// Simple line drawings used until a project has a photo. Illustrations only, not data.
+export type SketchName = 'quadrotor' | 'balance' | 'foc' | 'can' | 'pcb' | 'accel';
+interface Props { name: SketchName; label: string; class?: string; }
+const { name, label, class: cls = '' } = Astro.props;
+
+const wave = (f: (x: number) => number, from = 30, to = 290, n = 130) =>
+  Array.from({ length: n + 1 }, (_, i) => {
+    const x = from + ((to - from) * i) / n;
+    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${f(x).toFixed(1)}`;
+  }).join('');
+const phase = (k: number) => wave((x) => 100 + 46 * Math.sin(((x - 30) / 130) * 2 * Math.PI + (k * 2 * Math.PI) / 3));
+const wobble = (y: number, a: number, s: number) =>
+  wave((x) => y + a * (Math.sin(x / 9 + s) + 0.6 * Math.sin(x / 4.3 + 2 * s) + 0.35 * Math.sin(x / 2.1 + s)));
+
+// CAN bus levels: both lines rest together, and split apart for a dominant bit.
+const bits = [1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1];
+const bus = (rest: number, dominant: number) =>
+  'M30 ' + rest + bits.map((b, i) => `V${b ? rest : dominant}H${50 + i * 20}`).join('');
+---
+<span class={`sketch ${cls}`} role="img" aria-label={`Drawing: ${label}`}>
+  <svg viewBox="0 0 320 200" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {name === 'quadrotor' && (
+      <g>
+        <path class="k" d="M112 52 208 148M208 52 112 148" stroke-width="5" />
+        {[[112, 52], [208, 52], [112, 148], [208, 148]].map(([x, y], i) => (
+          <g>
+            <circle class="g" cx={x} cy={y} r="34" />
+            <path class={i < 2 ? 'a' : 'k'} d={i % 2 ? `M${x - 24} ${y - 24}L${x + 24} ${y + 24}` : `M${x - 24} ${y + 24}L${x + 24} ${y - 24}`} stroke-width="3" />
+            <circle class="k f" cx={x} cy={y} r="5" />
+          </g>
+        ))}
+        <rect class="k p" x="138" y="78" width="44" height="44" rx="7" />
+        <rect class="a" x="151" y="91" width="18" height="18" rx="2" />
+      </g>
+    )}
+    {name === 'balance' && (
+      <g>
+        <path class="g" d="M50 172H270" />
+        <g transform="rotate(8 160 146)">
+          <path class="k" d="M160 146V34M126 34H194M126 70H194M126 106H194" stroke-width="4" />
+          <rect class="a af" x="143" y="54" width="34" height="11" rx="2" />
+          <circle class="k p" cx="160" cy="146" r="24" stroke-width="5" />
+          <circle class="k f" cx="160" cy="146" r="3" />
+        </g>
+        <path class="a" d="M108 48A110 110 0 0 1 132 30M108 48l3-11M108 48l11-2" />
+      </g>
+    )}
+    {name === 'foc' && (
+      <g>
+        <path class="g" d="M30 100H290" />
+        <path class="g" d={phase(1)} /><path class="k" d={phase(2)} /><path class="a" d={phase(0)} stroke-width="3" />
+      </g>
+    )}
+    {name === 'can' && (
+      <g>
+        <path class="a" d={bus(96, 56)} stroke-width="3" />
+        <path class="k" d={bus(104, 144)} stroke-width="3" />
+      </g>
+    )}
+    {name === 'pcb' && (
+      <g>
+        <rect class="k" x="70" y="34" width="180" height="132" rx="10" />
+        {[[84, 48], [236, 48], [84, 152], [236, 152]].map(([x, y]) => <circle class="g" cx={x} cy={y} r="5" />)}
+        <rect class="k" x="138" y="78" width="44" height="44" rx="3" />
+        {[86, 100, 114].map((y) => <path class="k" d={`M130 ${y}H138M182 ${y}H190`} />)}
+        <path class="a" d="M130 86H116L104 74V66M130 100H96M130 114H116L104 126V136M190 86H204L216 74V66M190 100H224M190 114H204L216 126V136" />
+        {[[104, 61], [91, 100], [104, 141], [216, 61], [229, 100], [216, 141]].map(([x, y]) => <circle class="a" cx={x} cy={y} r="5" />)}
+      </g>
+    )}
+    {name === 'accel' && (
+      <g>
+        <path class="g" d={wobble(54, 8, 1)} /><path class="a" d={wobble(100, 12, 2.4)} /><path class="k" d={wobble(148, 7, 4)} />
+      </g>
+    )}
+  </svg>
+</span>
+
+<style>
+  .sketch { display: grid; place-items: center; width: 100%; background: var(--panel); overflow: hidden; }
+  svg { width: 100%; height: 100%; max-height: 340px; }
+  .k { stroke: var(--ink); } .g { stroke: var(--line-strong); } .a { stroke: var(--accent); }
+  .f { fill: var(--ink); } .af { fill: var(--accent); } .p { fill: var(--panel); }
+</style>

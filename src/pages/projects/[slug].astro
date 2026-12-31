@@ -11,10 +11,10 @@ import Flow from '../../components/Flow.astro';
 import Specs from '../../components/Specs.astro';
 import Proof from '../../components/Proof.astro';
 import { render } from 'astro:content';
-import { getProjects, neighbours, whenLabel, areaLabel, type Project } from '../../lib/projects';
+import { getProjects, neighbours, withPage, whenLabel, areaLabel, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
-  const projects = await getProjects();
+  const projects = withPage(await getProjects());
   return projects.map((project, i) => ({
     params: { slug: project.id },
     props: { project, ...neighbours(projects, i) },
@@ -36,7 +36,7 @@ const { Content } = await render(project);
         {data.headline && <span class="headline">{data.headline}</span>}
       </h1>
       <p class="lede">{data.summary}</p>
-      <p class="when">{areaLabel(project)} · {whenLabel(project)} <StatusBadge project={project} /></p>
+      <p class="when">{[areaLabel(project), whenLabel(project)].filter(Boolean).join(' · ')} <StatusBadge project={project} /></p>
       {data.repo && <a class="btn" href={data.repo} target="_blank" rel="noopener">Code on GitHub</a>}
     </div>
 

@@ -5,10 +5,10 @@ interface Props { prev: Project; next: Project; }
 const { prev, next } = Astro.props;
 ---
 <nav class="pager" aria-label="More projects">
-  <a href={projectUrl(prev)} class="prev" rel="prev">
+  {prev.id !== next.id && <a href={projectUrl(prev)} class="prev" rel="prev">
     <span class="label">Previous project</span>
     <span class="title">← {prev.data.title}</span>
-  </a>
+  </a>}
   <a href={projectUrl(next)} class="next" rel="next">
     <span class="label">Next project</span>
     <span class="title">{next.data.title} →</span>

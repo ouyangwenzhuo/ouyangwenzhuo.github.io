@@ -7,11 +7,12 @@ Astro, deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push 
 Each project is one Markdown file in `src/content/projects/`.
 
 1. Copy `self-balancing-robot.md` and rename it (the file name becomes the URL: `/projects/<file-name>/`).
-2. Fill in the front matter at the top: `title`, `summary` (one sentence), `areas` (one or more of the areas in `src/site.ts`, e.g. `[Firmware, Control]`; currently Firmware, Control, Robotics, ML), `year` (shown only on the project page), `tags` (tools and techniques), `order` (lower = earlier). `featured: true` puts a project in the large tile at the top of the home page; the picture block shows the first five (featured first, then by `order`). The home page and the Projects page share one card grid with area filters.
+2. Fill in the front matter at the top: `title`, `summary` (one sentence), `areas` (one or more of the areas in `src/site.ts`, e.g. `[Embedded, Control]`; currently Embedded, Control, Hardware, Other), `year` (shown only on the project page), `tags` (tools and techniques), `order` (lower = earlier). `featured: true` puts a project in the large tile at the top of the home page; the picture block shows the first five (featured first, then by `order`). The home page and the Projects page share one card grid with area filters.
 3. Put images next to it in a folder, e.g. `src/content/projects/my-project/cover.jpg`, and set `cover: ./my-project/cover.jpg` and `coverAlt`.
+   No photo yet? Set `sketch` to a line drawing (`src/components/Sketch.astro`). No write-up yet? Set `page: false`: the project shows as a card without a page. `status` is `in-progress`, `prototype` (badge: Working prototype) or `done` (no badge).
 4. For firmware projects, add `specs` (the facts table) and, if you measured a before/after, `proof` (drawn as bars). See `self-balancing-robot.md`.
    Optional blocks for the top of the project page, each shown only if filled in: `headline` (big title), `highlights` (three short claims), `flow` ("How it works" diagram), `demo: balance` (interactive robot, code in `src/lib/balance.js`).
-5. Write the page under four headings: Problem, Approach, Challenges, Results & what I learned.
+5. Write the page under Problem, Approach, Challenges, Results.
 
 ### Files: where they go
 
@@ -23,7 +24,7 @@ Each project is one Markdown file in `src/content/projects/`.
 
 Prefer MP4 over GIF: it is usually about a tenth of the size. Keep each video under ~10 MB (720p, H.264, a few seconds to 20 s); GitHub refuses files over 100 MB.
 
-`self-balancing-robot.md` has a comment with copy-paste examples, including captions and side-by-side pictures.
+Captions: `<p class="caption">What to notice.</p>`. Side by side: put two images inside `<div class="media-grid">` … `</div>`, with blank lines around them.
 
 Set `draft: true` to hide a project from the live site.
 

@@ -11,13 +11,18 @@ export async function getProjects(): Promise<Project[]> {
 
 export const projectUrl = (p: Project) => `/projects/${p.id}/`;
 
-export const isInProgress = (p: Project) => p.data.status === 'in-progress';
+/** Projects with a page of their own. The others appear on the cards only. */
+export const withPage = (projects: Project[]) => projects.filter((p) => p.data.page);
+
+/** Badge text, or undefined for finished work. */
+export const statusLabel = (p: Project) =>
+  ({ 'in-progress': 'In progress', prototype: 'Working prototype', done: undefined })[p.data.status];
 
 /** The year. Work in progress shows an "In progress" badge instead (see StatusBadge). */
 export const whenLabel = (p: Project) => p.data.year;
 
 /** The project's areas in the order listed in site.ts, e.g. "Embedded · Control". */
-export const areaLabel = (p: Project) => areas.filter((a) => p.data.areas.includes(a)).join(' · ');
+export const areaLabel = (p: Project) => areas.filter((a) => a !== 'Other' && p.data.areas.includes(a)).join(' · ');
 
 /** The projects shown in the large tiles at the top of the home page:
  *  featured ones first, then by `order`. */

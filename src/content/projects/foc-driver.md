@@ -1,26 +1,11 @@
 ---
 title: FOC Motor Driver
-summary: "[One sentence: the FOC driver and its goal.]"
-areas: [Firmware, Control]
-year: "20XX"
+summary: Field-oriented control for a brushless motor.
+areas: [Control]
 tags: [FOC, BLDC, Current loop]
 order: 3
 status: in-progress
+page: false
 short: FOC
+sketch: foc
 ---
-
-## Problem
-
-[Coming soon.]
-
-## Approach
-
-[Coming soon.]
-
-## Challenges
-
-[Coming soon.]
-
-## Results & what I learned
-
-[Coming soon.]

@@ -10,9 +10,9 @@ const projects = defineCollection({
       title: z.string(),
       /** One sentence shown on the home page. */
       summary: z.string(),
-      /** One or more of the areas listed in site.ts, e.g. [Firmware, Control]. */
+      /** One or more of the areas listed in site.ts, e.g. [Embedded, Control]. */
       areas: z.array(z.enum(areas)).min(1),
-      year: z.string(),
+      year: z.string().default(''),
       tags: z.array(z.string()).default([]),
       /** Large headline on the project page: the point of the project in a few words. */
       headline: z.string().optional(),
@@ -36,12 +36,16 @@ const projects = defineCollection({
       }).optional(),
       /** Lower numbers come first. */
       order: z.number(),
-      status: z.enum(['done', 'in-progress']).default('done'),
+      status: z.enum(['done', 'prototype', 'in-progress']).default('done'),
       /** The featured project leads the home page. */
       featured: z.boolean().default(false),
       /** Image next to the Markdown file, e.g. ./self-balancing-robot/cover.jpg */
       cover: image().optional(),
       coverAlt: z.string().default(''),
+      /** Line drawing shown until there is a cover photo. */
+      sketch: z.enum(['quadrotor', 'balance', 'foc', 'can', 'pcb', 'accel']).optional(),
+      /** false = shown on the cards by name and one sentence, without a page of its own yet. */
+      page: z.boolean().default(true),
       /** Which part of the cover stays visible when cards crop it, e.g. "50% 70%" (CSS object-position). */
       coverPosition: z.string().default('center'),
       /** Short label for the home-page thumbnail; defaults to the title. */

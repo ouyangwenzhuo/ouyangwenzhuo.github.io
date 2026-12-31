@@ -1,10 +1,12 @@
 ---
-// Shows a project's cover image, or a labelled placeholder until you add one.
+// Shows a project's cover image, its line drawing, or a labelled placeholder until you add one.
+import Sketch, { type SketchName } from './Sketch.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
   src?: ImageMetadata;
+  sketch?: SketchName;
   alt: string;
   label: string;
   /** CSS aspect-ratio of the box; 'natural' keeps the photo's own shape (no cropping). */
@@ -16,7 +18,7 @@ interface Props {
   eager?: boolean;
   class?: string;
 }
-const { src, alt, label, ratio = '16 / 10', position = 'center', widths = [480, 800, 1200], sizes = '(min-width: 900px) 50vw, 100vw', eager = false, class: cls = '' } = Astro.props;
+const { src, sketch, alt, label, ratio = '16 / 10', position = 'center', widths = [480, 800, 1200], sizes = '(min-width: 900px) 50vw, 100vw', eager = false, class: cls = '' } = Astro.props;
 ---
 {src ? (
   <Image
@@ -28,6 +30,8 @@ const { src, alt, label, ratio = '16 / 10', position = 'center', widths = [480, 
     class={`cover ${cls}`}
     style={`aspect-ratio: ${ratio === 'natural' ? `${src.width} / ${src.height}` : ratio}; object-position: ${position}`}
   />
+) : sketch ? (
+  <div class={`sk ${cls}`} style={`aspect-ratio: ${ratio === 'natural' ? '16 / 9' : ratio}`}><Sketch name={sketch} label={label} /></div>
 ) : (
   <div class={`media-ph ${cls}`} style={`aspect-ratio: ${ratio === 'natural' ? '16 / 9' : ratio}`} role="img" aria-label={`${label} (image coming soon)`}>
     {label}
@@ -35,5 +39,6 @@ const { src, alt, label, ratio = '16 / 10', position = 'center', widths = [480, 
 )}
 
 <style>
+  .sk { display: grid; }
   .cover { width: 100%; object-fit: cover; background: var(--panel); }
 </style>

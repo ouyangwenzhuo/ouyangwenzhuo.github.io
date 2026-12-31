@@ -1,18 +1,18 @@
 ---
-// "In progress" marks work without key results yet. Projects with at least
-// partial results carry no mark.
-import { isInProgress, type Project } from '../lib/projects';
+// In progress: no key results yet. Working prototype: the core works, still being
+// improved. Finished projects carry no mark.
+import { statusLabel, type Project } from '../lib/projects';
 
 interface Props { project: Project; }
 const { project } = Astro.props;
 ---
-{isInProgress(project) && <span class="badge">In progress</span>}
+{statusLabel(project) && <span class="badge">{statusLabel(project)}</span>}
 
 <style>
   .badge {
-    display: inline-block; white-space: nowrap; vertical-align: 2px;
-    font: 400 var(--t-small)/1.4 var(--serif);
-    color: var(--accent-text); border: 1px solid var(--accent-text);
-    padding: 2px 8px;
+    display: inline-block; white-space: nowrap; vertical-align: 3px;
+    font: 400 14px/1.4 var(--serif); letter-spacing: 0;
+    color: var(--accent-text); border: 1px solid currentColor; border-radius: 12px;
+    padding: 1px 9px;
   }
 </style>

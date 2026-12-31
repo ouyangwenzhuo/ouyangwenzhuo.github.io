@@ -29,20 +29,21 @@ const filterCss = used
   </fieldset>
 
   <ul class="rows">
-    {projects.map((p) => (
+    {projects.map((p) => { const Tag = p.data.page ? 'a' : 'div'; return (
       <li class:list={['row', p.data.areas.map((a) => `a-${slug(a)}`)]}>
-        <a href={projectUrl(p)}>
+        <Tag class="item" href={p.data.page ? projectUrl(p) : undefined}>
           <span class="pic">
-            <Cover src={p.data.cover} alt={p.data.coverAlt} label={p.data.title} position={p.data.coverPosition} ratio="1.618 / 1" widths={[400, 800]} sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw" />
+            <Cover src={p.data.cover} sketch={p.data.sketch} alt={p.data.coverAlt} label={p.data.title} position={p.data.coverPosition} ratio="1.618 / 1" widths={[400, 800]} sizes="(min-width: 1100px) 380px, (min-width: 700px) 45vw, 100vw" />
           </span>
           <span class="body">
             <span class="n">{p.data.title} <StatusBadge project={p} /></span>
             <span class="s">{p.data.summary}</span>
             {p.data.tags.length > 0 && <span class="tags">{p.data.tags.join(' · ')}</span>}
+            {p.data.page && <span class="more">Read more</span>}
           </span>
-        </a>
+        </Tag>
       </li>
-    ))}
+    ); })}
   </ul>
 </div>
 
@@ -66,16 +67,17 @@ const filterCss = used
     list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 56px 40px;
   }
-  .row a { display: flex; flex-direction: column; gap: 10px; height: 100%; }
-  .row a:hover { color: inherit; }
+  .item { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+  a.item:hover { color: inherit; }
   .pic { display: block; overflow: hidden; }
   .pic :global(img), .pic :global(.media-ph) { display: block; width: 100%; transition: transform 0.4s ease; }
   .pic :global(.media-ph) { font-size: var(--t-small); }
-  .row a:hover .pic :global(img) { transform: scale(1.03); }
+  a.item:hover .pic :global(img) { transform: scale(1.03); }
   .n { font-size: var(--t-h3); line-height: 1.25; font-weight: 400; transition: color 0.2s; }
-  .row a:hover .n, .row a:focus-visible .n { color: var(--accent-text); }
+  a.item:hover .n, .row a:focus-visible .n { color: var(--accent-text); }
   .body { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
   .s { font-size: var(--t-small); line-height: 1.6; color: var(--ink-2); }
+  .more { font-size: var(--t-small); color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
   .tags { font-size: var(--t-small); color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { .pic :global(img) { transition: none; } }
 </style>

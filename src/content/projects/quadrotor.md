@@ -1,26 +1,12 @@
 ---
 title: Quadrotor
-summary: "[One sentence: what you built for the quadrotor.]"
-areas: [Firmware, Control]
-year: "20XX"
-tags: [Flight control, IMU, Embedded C]
-order: 2
-status: done
-short: Quad
+summary: Flight firmware for a quadrotor, aiming to take off vertically and land on its charging dock by itself.
+areas: [Embedded, Control]
+tags: [Flight control, IMU, PWM, Embedded C]
+order: 1
+status: in-progress
+page: false
+short: Quadrotor
+featured: true
+sketch: quadrotor
 ---
-
-## Problem
-
-[Coming soon.]
-
-## Approach
-
-[Coming soon.]
-
-## Challenges
-
-[Coming soon.]
-
-## Results & what I learned
-
-[Coming soon.]
