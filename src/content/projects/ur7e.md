@@ -4,7 +4,6 @@ summary: A world model applied to a UR7e robot arm.
 areas: [Other]
 tags: [Robot arm, World model]
 order: 6
-status: in-progress
 page: false
 short: UR7e
 cover: ./ur7e/cover.jpg

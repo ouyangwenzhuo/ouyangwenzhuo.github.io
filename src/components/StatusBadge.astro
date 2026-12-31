@@ -1,11 +1,12 @@
 ---
 // How far a project has got: In progress, Prototype, Bench-tested, Field-tested, Complete.
+// Projects in Other carry no status, so no badge.
 import { statusLabel, type Project } from '../lib/projects';
 
 interface Props { project: Project; }
 const { project } = Astro.props;
 ---
-<span class="badge">{statusLabel(project)}</span>
+{statusLabel(project) && <span class="badge">{statusLabel(project)}</span>}
 
 <style>
   .badge {

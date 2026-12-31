@@ -36,7 +36,7 @@ const projects = defineCollection({
       }).optional(),
       /** Lower numbers come first. */
       order: z.number(),
-      status: z.enum(['in-progress', 'prototype', 'bench-tested', 'field-tested', 'complete']),
+      status: z.enum(['in-progress', 'prototype', 'bench-tested', 'field-tested', 'complete']).optional(),
       /** The featured project leads the home page. */
       featured: z.boolean().default(false),
       /** Image next to the Markdown file, e.g. ./self-balancing-robot/cover.jpg */

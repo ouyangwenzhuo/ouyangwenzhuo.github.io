@@ -4,8 +4,20 @@ I’m a Master of Engineering student in Electrical and Computer Engineering at 
 
 ## Education
 
-- **MEng, Electrical and Computer Engineering** — University of British Columbia, Sep 2026 – May 2028 (expected). Courses: Control Systems; Real-Time Computing; Self-Tuning Control (Winter 2027).
+- **MEng, Electrical and Computer Engineering** — University of British Columbia, Sep 2026 – May 2028 (expected).
 - **BEng & BSc, Internet of Things Engineering** (dual degree) — Beijing University of Posts and Telecommunications & Queen Mary University of London, 2021 – 2025. 89.25% average, First Class Honours, Merit Student Scholarship.
+
+### Graduate courses
+
+| Course | Title | Status |
+|---|---|---|
+| ELEC 571 | Control Systems | Completed, Fall 2026 |
+| CPEN 502 | Architecture for Learning Systems | Completed, Fall 2026 |
+| CPSC 532 | Topics in Artificial Intelligence | Completed, Fall 2026 |
+| CPSC 538 | Topics in Computer Systems | Enrolled |
+| MECH 525 | Instrumentation for Mechatronic Systems | Enrolled |
+| MECH 540 | Topics in Mechatronics, Manufacturing, Controls, Automation | Enrolled |
+| EECE 571 | Electrical Engineering Seminar and Special Problems | Enrolled |
 
 ## Experience
 
